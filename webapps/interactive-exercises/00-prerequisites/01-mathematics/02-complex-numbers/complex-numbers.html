@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Interactive Complex Numbers - Learn complex arithmetic, polar form, and quantum applications">
+    <title>Complex Numbers - Interactive Exercise</title>
+    
+    <!-- External Libraries -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+    
+    <!-- Shared Styles -->
+    <link rel="stylesheet" href="../../../../shared/styles/common.css">
+    
+    <!-- Exercise-Specific Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="page-header">
+            <h1><i class="fas fa-infinity"></i> Complex Numbers for Quantum Computing</h1>
+            <p class="subtitle">Master complex arithmetic and the Argand diagram</p>
+            <div class="breadcrumb">
+                <a href="../../../../webpage/index.php">Home</a> > 
+                <a href="../../../../webpage/index.php?section=curriculum">Curriculum</a> > 
+                <a href="../../../../webapps/index.php">Interactive Exercises</a> > 
+                Complex Numbers
+            </div>
+        </header>
+
+        <!-- Educational Introduction -->
+        <section class="card introduction-section">
+            <div class="card-header">
+                <h2><i class="fas fa-graduation-cap"></i> Learning Objectives</h2>
+            </div>
+            <div class="card-body">
+                <p class="intro-text">
+                    Complex numbers are indispensable in quantum mechanics. Quantum amplitudes, wave functions, 
+                    and unitary operators all live in the complex domain. This module provides rigorous treatment 
+                    of complex arithmetic, polar representation, and Euler's formula—foundational tools for 
+                    understanding quantum superposition, phase, and interference.
+                </p>
+                
+                <div class="objectives-box">
+                    <h3>What You Will Master</h3>
+                    <ul>
+                        <li><strong>Complex Representation:</strong> Rectangular (a + bi) and polar (re<sup>iθ</sup>) forms with fluent conversion</li>
+                        <li><strong>Complex Arithmetic:</strong> Addition, multiplication, division, and conjugation with geometric interpretation</li>
+                        <li><strong>Euler's Formula:</strong> e<sup>iθ</sup> = cos θ + i sin θ and its role in quantum phase evolution</li>
+                        <li><strong>Argand Diagram:</strong> Visual representation of complex numbers as 2D vectors</li>
+                    </ul>
+                </div>
+
+                <div class="quantum-connection">
+                    <h3>Connection to Quantum Computing</h3>
+                    <p>
+                        In quantum mechanics, probability amplitudes are complex numbers. The wave function 
+                        ψ(x,t) is complex-valued, and measurement probabilities are computed as |ψ|². 
+                        Complex numbers enable:
+                    </p>
+                    <ul>
+                        <li><strong>Quantum Amplitudes:</strong> α = |α|e<sup>iφ</sup> where |α|² is probability and φ is phase</li>
+                        <li><strong>Interference:</strong> Constructive (phases aligned) vs destructive (phases opposed)</li>
+                        <li><strong>Unitary Evolution:</strong> Time evolution operator e<sup>-iHt/ℏ</sup> is complex exponential</li>
+                        <li><strong>Bloch Sphere:</strong> Qubit states parameterized by complex phases e<sup>iφ</sup></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Exercise 1: Rectangular and Polar Forms -->
+        <section class="card" id="complexRepresentation">
+            <div class="card-header">
+                <h2><i class="fas fa-chart-area"></i> Exercise 1: Complex Number Representation</h2>
+                <p>Convert between rectangular and polar forms</p>
+            </div>
+            <div class="card-body">
+                <div class="theory-box">
+                    <h3>Mathematical Foundation</h3>
+                    <p>
+                        A complex number z = a + bi has real part a and imaginary part b. 
+                        In polar form: z = r·e<sup>iθ</sup> = r(cos θ + i sin θ) where r = |z| is the modulus and θ = arg(z) is the argument.
+                    </p>
+                    
+                    <div class="key-formulas">
+                        <h4>Conversion Formulas</h4>
+                        <ul>
+                            <li><strong>Rectangular to Polar:</strong> r = √(a² + b²), θ = arctan(b/a)</li>
+                            <li><strong>Polar to Rectangular:</strong> a = r cos θ, b = r sin θ</li>
+                            <li><strong>Euler's Formula:</strong> e<sup>iθ</sup> = cos θ + i sin θ</li>
+                            <li><strong>De Moivre's Theorem:</strong> (r·e<sup>iθ</sup>)<sup>n</sup> = r<sup>n</sup>·e<sup>inθ</sup></li>
+                        </ul>
+                    </div>
+
+                    <div class="insight-box">
+                        <h4>Quantum Insight</h4>
+                        <p>
+                            Quantum state amplitudes are normalized complex numbers: α = |α|e<sup>iφ</sup> where |α|² ≤ 1. 
+                            The phase φ determines interference: when combining amplitudes α + β, constructive interference 
+                            occurs if phases align (φ<sub>α</sub> ≈ φ<sub>β</sub>), destructive if opposed (φ<sub>α</sub> - φ<sub>β</sub> ≈ π).
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="interactive-section">
+                    <h3>Complex Number Converter</h3>
+                    
+                    <div class="conversion-container">
+                        <div class="form-section">
+                            <h4>Rectangular Form (a + bi)</h4>
+                            <div class="input-group">
+                                <label for="rect-real">Real Part (a):</label>
+                                <input type="number" id="rect-real" name="realPart" aria-label="Real part of complex number" value="3" step="0.1">
+                            </div>
+                            <div class="input-group">
+                                <label for="rect-imag">Imaginary Part (b):</label>
+                                <input type="number" id="rect-imag" name="imagPart" aria-label="Imaginary part of complex number" value="4" step="0.1">
+                            </div>
+                            <button class="btn btn-primary" id="rect-to-polar-btn">
+                                <i class="fas fa-arrow-right"></i> Convert to Polar
+                            </button>
+                        </div>
+
+                        <div class="form-section">
+                            <h4>Polar Form (r·e<sup>iθ</sup>)</h4>
+                            <div class="input-group">
+                                <label for="polar-r">Modulus (r):</label>
+                                <input type="number" id="polar-r" name="modulus" aria-label="Modulus of complex number" value="5" step="0.1">
+                            </div>
+                            <div class="input-group">
+                                <label for="polar-theta">Argument (θ in radians):</label>
+                                <input type="number" id="polar-theta" name="argument" aria-label="Argument of complex number in radians" value="0.93" step="0.01">
+                            </div>
+                            <button class="btn btn-primary" id="polar-to-rect-btn">
+                                <i class="fas fa-arrow-left"></i> Convert to Rectangular
+                            </button>
+                        </div>
+                    </div>
+
+                    <canvas id="argandCanvas" class="math-canvas" width="500" height="500" aria-label="Argand diagram showing complex number"></canvas>
+
+                    <div class="properties-box">
+                        <h4>Complex Number Properties</h4>
+                        <div class="property-row">
+                            <span>Rectangular:</span>
+                            <span id="display-rectangular" class="property-value">3 + 4i</span>
+                        </div>
+                        <div class="property-row">
+                            <span>Polar:</span>
+                            <span id="display-polar" class="property-value">5e<sup>i0.93</sup></span>
+                        </div>
+                        <div class="property-row">
+                            <span>Modulus (|z|):</span>
+                            <span id="display-modulus" class="property-value">5.0</span>
+                        </div>
+                        <div class="property-row">
+                            <span>Argument (arg z):</span>
+                            <span id="display-argument" class="property-value">0.93 rad (53.1°)</span>
+                        </div>
+                        <div class="property-row">
+                            <span>Conjugate (z*):</span>
+                            <span id="display-conjugate" class="property-value">3 - 4i</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Exercise 2: Complex Arithmetic -->
+        <section class="card" id="complexArithmetic">
+            <div class="card-header">
+                <h2><i class="fas fa-calculator"></i> Exercise 2: Complex Arithmetic</h2>
+                <p>Perform operations on complex numbers</p>
+            </div>
+            <div class="card-body">
+                <div class="theory-box">
+                    <h3>Mathematical Foundation</h3>
+                    <p>
+                        Complex number operations follow algebraic rules with i² = -1. 
+                        Multiplication is easier in polar form, addition in rectangular form.
+                    </p>
+                    
+                    <div class="key-formulas">
+                        <h4>Arithmetic Operations</h4>
+                        <ul>
+                            <li><strong>Addition:</strong> (a+bi) + (c+di) = (a+c) + (b+d)i</li>
+                            <li><strong>Multiplication (Rect):</strong> (a+bi)(c+di) = (ac-bd) + (ad+bc)i</li>
+                            <li><strong>Multiplication (Polar):</strong> r₁e<sup>iθ₁</sup> · r₂e<sup>iθ₂</sup> = r₁r₂·e<sup>i(θ₁+θ₂)</sup></li>
+                            <li><strong>Division:</strong> (a+bi)/(c+di) = [(a+bi)(c-di)] / (c²+d²)</li>
+                            <li><strong>Conjugate:</strong> (a+bi)* = a - bi, satisfies z·z* = |z|²</li>
+                        </ul>
+                    </div>
+
+                    <div class="insight-box">
+                        <h4>Quantum Insight</h4>
+                        <p>
+                            When evolving quantum states, unitary operators multiply amplitudes: |ψ'⟩ = U|ψ⟩. 
+                            If ψ = α|0⟩ + β|1⟩ and U is Hadamard gate, the output amplitudes are computed via 
+                            complex matrix-vector multiplication. Phase multiplication (θ₁ + θ₂) explains 
+                            quantum phase gates like R<sub>φ</sub> = diag(1, e<sup>iφ</sup>).
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="interactive-section">
+                    <h3>Complex Operations Calculator</h3>
+                    
+                    <div class="operation-container">
+                        <div class="complex-input-group">
+                            <h4>Complex Number z₁</h4>
+                            <input type="text" id="z1-input" name="complex1" aria-label="First complex number (e.g., 3+4i)" placeholder="e.g., 3+4i" value="3+4i">
+                        </div>
+
+                        <div class="operation-selector">
+                            <label for="complex-operation">Operation:</label>
+                            <select id="complex-operation" name="operation" aria-label="Select complex operation">
+                                <option value="add">Add (+)</option>
+                                <option value="subtract">Subtract (-)</option>
+                                <option value="multiply">Multiply (×)</option>
+                                <option value="divide">Divide (÷)</option>
+                                <option value="conjugate">Conjugate (z₁* only)</option>
+                                <option value="power">Power (z₁ⁿ)</option>
+                            </select>
+                        </div>
+
+                        <div class="complex-input-group" id="z2-group">
+                            <h4>Complex Number z₂</h4>
+                            <input type="text" id="z2-input" name="complex2" aria-label="Second complex number (e.g., 1-2i)" placeholder="e.g., 1-2i" value="1-2i">
+                        </div>
+
+                        <div class="complex-input-group" id="power-group" style="display:none;">
+                            <h4>Exponent n</h4>
+                            <input type="number" id="power-input" name="exponent" aria-label="Exponent for complex power" value="2" min="-10" max="10">
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary" id="compute-complex-btn">
+                        <i class="fas fa-calculator"></i> Compute
+                    </button>
+
+                    <canvas id="operationCanvas" class="math-canvas" width="500" height="500" aria-label="Complex operation visualization"></canvas>
+
+                    <div class="result-box">
+                        <h4>Result</h4>
+                        <div id="complex-result" class="result-content"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Exercise 3: Euler's Formula -->
+        <section class="card" id="eulerFormula">
+            <div class="card-header">
+                <h2><i class="fas fa-wave-square"></i> Exercise 3: Euler's Formula & Unit Circle</h2>
+                <p>Explore e<sup>iθ</sup> = cos θ + i sin θ</p>
+            </div>
+            <div class="card-body">
+                <div class="theory-box">
+                    <h3>Mathematical Foundation</h3>
+                    <p>
+                        Euler's formula relates complex exponentials to trigonometry: e<sup>iθ</sup> = cos θ + i sin θ. 
+                        This places every complex number of modulus 1 on the unit circle in the complex plane.
+                    </p>
+                    
+                    <div class="key-formulas">
+                        <h4>Euler's Identity and Consequences</h4>
+                        <ul>
+                            <li><strong>Euler's Formula:</strong> e<sup>iθ</sup> = cos θ + i sin θ</li>
+                            <li><strong>Euler's Identity:</strong> e<sup>iπ</sup> + 1 = 0 (most beautiful equation)</li>
+                            <li><strong>Trigonometric Forms:</strong> cos θ = (e<sup>iθ</sup> + e<sup>-iθ</sup>)/2, sin θ = (e<sup>iθ</sup> - e<sup>-iθ</sup>)/2i</li>
+                            <li><strong>Unit Circle:</strong> All z with |z| = 1 satisfy z = e<sup>iθ</sup> for some θ</li>
+                        </ul>
+                    </div>
+
+                    <div class="insight-box">
+                        <h4>Quantum Insight</h4>
+                        <p>
+                            The time evolution operator in quantum mechanics is U(t) = e<sup>-iHt/ℏ</sup> where H is the Hamiltonian. 
+                            For a qubit with energy gap ΔE, this becomes e<sup>-iΔEt/ℏ</sup> = cos(ΔEt/ℏ) - i sin(ΔEt/ℏ), 
+                            causing periodic oscillations. Quantum phase gates implement rotations R<sub>φ</sub> = e<sup>iφ</sup> 
+                            using Euler's formula.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="interactive-section">
+                    <h3>Unit Circle Explorer</h3>
+                    
+                    <div class="input-group">
+                        <label for="theta-slider">Angle θ (radians):</label>
+                        <input type="range" id="theta-slider" name="angle" aria-label="Angle theta for Euler formula" min="0" max="6.28" step="0.01" value="0.79">
+                        <span id="theta-display">0.79 rad (45°)</span>
+                    </div>
+
+                    <canvas id="eulerCanvas" class="math-canvas" width="500" height="500" aria-label="Unit circle showing Euler's formula"></canvas>
+
+                    <div class="properties-box">
+                        <h4>Euler Decomposition</h4>
+                        <div class="property-row">
+                            <span>e<sup>iθ</sup> =</span>
+                            <span id="euler-exponential" class="property-value">e<sup>i0.79</sup></span>
+                        </div>
+                        <div class="property-row">
+                            <span>Rectangular Form:</span>
+                            <span id="euler-rectangular" class="property-value">0.707 + 0.707i</span>
+                        </div>
+                        <div class="property-row">
+                            <span>cos θ:</span>
+                            <span id="euler-cosine" class="property-value">0.707</span>
+                        </div>
+                        <div class="property-row">
+                            <span>sin θ:</span>
+                            <span id="euler-sine" class="property-value">0.707</span>
+                        </div>
+                    </div>
+
+                    <div class="info-box">
+                        <h4>Special Values</h4>
+                        <button class="btn btn-secondary" data-theta="0">θ = 0 (e<sup>i0</sup> = 1)</button>
+                        <button class="btn btn-secondary" data-theta="1.5708">θ = π/2 (e<sup>iπ/2</sup> = i)</button>
+                        <button class="btn btn-secondary" data-theta="3.1416">θ = π (e<sup>iπ</sup> = -1)</button>
+                        <button class="btn btn-secondary" data-theta="4.7124">θ = 3π/2 (e<sup>i3π/2</sup> = -i)</button>
+                        <button class="btn btn-secondary" data-theta="6.2832">θ = 2π (e<sup>i2π</sup> = 1)</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Exercise 4: Complex Roots -->
+        <section class="card" id="complexRoots">
+            <div class="card-header">
+                <h2><i class="fas fa-project-diagram"></i> Exercise 4: Roots of Unity</h2>
+                <p>Compute nth roots of complex numbers</p>
+            </div>
+            <div class="card-body">
+                <div class="theory-box">
+                    <h3>Mathematical Foundation</h3>
+                    <p>
+                        The nth roots of unity are solutions to z<sup>n</sup> = 1. In polar form: 
+                        ω<sub>k</sub> = e<sup>i2πk/n</sup> for k = 0, 1, ..., n-1. These form regular polygons on the unit circle.
+                    </p>
+                    
+                    <div class="key-formulas">
+                        <h4>Roots of Unity</h4>
+                        <ul>
+                            <li><strong>Primitive nth Root:</strong> ω<sub>n</sub> = e<sup>i2π/n</sup></li>
+                            <li><strong>All nth Roots:</strong> ω<sub>n</sub><sup>k</sup> for k = 0, 1, ..., n-1</li>
+                            <li><strong>Sum Property:</strong> Σ<sub>k=0</sub><sup>n-1</sup> ω<sub>n</sub><sup>k</sup> = 0</li>
+                            <li><strong>General Roots:</strong> For z<sup>n</sup> = w, roots are z<sub>k</sub> = |w|<sup>1/n</sup> · e<sup>i(arg(w)+2πk)/n</sup></li>
+                        </ul>
+                    </div>
+
+                    <div class="insight-box">
+                        <h4>Quantum Insight</h4>
+                        <p>
+                            The Quantum Fourier Transform (QFT) uses nth roots of unity: QFT|j⟩ = (1/√n)Σ<sub>k</sub>ω<sub>n</sub><sup>jk</sup>|k⟩. 
+                            These phase relationships enable quantum period finding (Shor's algorithm) and amplitude amplification. 
+                            The 8th roots of unity appear in the T gate: T = diag(1, e<sup>iπ/4</sup>).
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="interactive-section">
+                    <h3>Roots of Unity Calculator</h3>
+                    
+                    <div class="input-group">
+                        <label for="root-order">Order n (compute nth roots of unity):</label>
+                        <input type="number" id="root-order" name="rootOrder" aria-label="Order of roots of unity" min="2" max="16" value="4">
+                    </div>
+
+                    <button class="btn btn-primary" id="compute-roots-btn">
+                        <i class="fas fa-calculator"></i> Compute Roots
+                    </button>
+
+                    <canvas id="rootsCanvas" class="math-canvas" width="500" height="500" aria-label="Roots of unity on unit circle"></canvas>
+
+                    <div class="result-box">
+                        <h4>nth Roots of Unity</h4>
+                        <div id="roots-result" class="result-content"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Summary Section -->
+        <section class="card summary-card" id="keyConcepts">
+            <div class="card-header">
+                <h2><i class="fas fa-lightbulb"></i> Key Takeaways for Quantum Computing</h2>
+            </div>
+            <div class="card-body">
+                <div class="takeaways-intro">
+                    <p>
+                        Complex numbers are the native language of quantum mechanics. Every quantum concept—
+                        amplitude, phase, interference, entanglement—depends on complex arithmetic.
+                    </p>
+                </div>
+                <ul class="takeaways-list">
+                    <li>
+                        <strong>Quantum Amplitudes are Complex:</strong> State coefficients α, β in |ψ⟩ = α|0⟩ + β|1⟩ 
+                        are complex numbers with magnitude and phase. Probabilities P = |α|² discard phase information, 
+                        but interference patterns preserve it.
+                    </li>
+                    <li>
+                        <strong>Polar Form Reveals Phase:</strong> Writing α = |α|e<sup>iφ</sup> separates amplitude 
+                        (|α|) from phase (φ). Global phase has no physical meaning, but relative phases between 
+                        basis states determine interference outcomes.
+                    </li>
+                    <li>
+                        <strong>Euler's Formula Governs Time Evolution:</strong> The Schrödinger equation solution 
+                        ψ(t) = e<sup>-iHt/ℏ</sup>ψ(0) uses complex exponentials. Energy eigenstates pick up 
+                        phases e<sup>-iE<sub>n</sub>t/ℏ</sup>, creating oscillatory behavior fundamental to quantum dynamics.
+                    </li>
+                    <li>
+                        <strong>Complex Conjugation and Measurement:</strong> Born rule P = |⟨φ|ψ⟩|² = ⟨φ|ψ⟩*⟨φ|ψ⟩ 
+                        uses conjugation to ensure real probabilities. Inner products ⟨φ|ψ⟩ are complex, but squared 
+                        magnitudes are always non-negative real numbers.
+                    </li>
+                    <li>
+                        <strong>Roots of Unity in QFT:</strong> Quantum Fourier Transform depends on ω<sub>n</sub> = e<sup>i2π/n</sup>. 
+                        Phase kickback in quantum algorithms (Shor, phase estimation) exploits algebraic properties 
+                        of roots of unity: ω<sub>n</sub><sup>n</sup> = 1, Σω<sub>n</sub><sup>k</sup> = 0.
+                    </li>
+                    <li>
+                        <strong>Bloch Sphere Parameterization:</strong> Single qubit states |ψ⟩ = cos(θ/2)|0⟩ + e<sup>iφ</sup>sin(θ/2)|1⟩ 
+                        use complex phases to parameterize all pure states on the Bloch sphere. Phase gates 
+                        (Z, S, T, R<sub>φ</sub>) rotate around the Z-axis via e<sup>iφ</sup> multiplication.
+                    </li>
+                </ul>
+            </div>
+        </section>
+    </div>
+
+    <!-- External Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+
+    <!-- Shared Modules -->
+    <script src="../../../../shared/js/visualization-utils.js"></script>
+    <script src="../../../../shared/js/animation-controller.js"></script>
+
+    <!-- Exercise Modules -->
+    <script src="complex-controller.js"></script>
+    <script src="argand-visualizer.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>

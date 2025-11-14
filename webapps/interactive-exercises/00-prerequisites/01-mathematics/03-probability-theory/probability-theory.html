@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Interactive Probability Theory - Learn probability distributions, Born rule, and quantum measurement">
+    <title>Probability Theory - Interactive Exercise</title>
+    
+    <!-- External Libraries -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+    
+    <!-- Shared Styles -->
+    <link rel="stylesheet" href="../../../../shared/styles/common.css">
+    
+    <!-- Exercise-Specific Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <nav class="breadcrumb">
+            <a href="../../../index.html">Exercises</a> &gt;
+            <a href="../../index.html">Prerequisites</a> &gt;
+            <a href="../index.html">Mathematics</a> &gt;
+            <span>Probability Theory</span>
+        </nav>
+
+        <header>
+            <h1><i class="fas fa-dice"></i> Probability Theory for Quantum Computing</h1>
+            <p class="subtitle">Master probability distributions, statistical analysis, and quantum measurement</p>
+        </header>
+
+        <!-- Introduction -->
+        <section class="intro-section">
+            <h2>Learning Objectives</h2>
+            <ul>
+                <li>Understand probability distributions and their properties</li>
+                <li>Apply the Born rule for quantum measurement outcomes</li>
+                <li>Master Bayesian inference and conditional probability</li>
+                <li>Perform statistical analysis on measurement data</li>
+                <li>Calculate expectation values and uncertainties</li>
+            </ul>
+
+            <div class="quantum-connection">
+                <h3><i class="fas fa-atom"></i> Connection to Quantum Computing</h3>
+                <p>
+                    Probability theory is <strong>fundamental</strong> to quantum mechanics. Unlike classical computing with deterministic outputs,
+                    quantum measurements yield probabilistic results governed by the <strong>Born rule</strong>: P(outcome) = |⟨outcome|ψ⟩|².
+                    Understanding probability distributions, expectation values, and statistical analysis is essential for interpreting
+                    quantum algorithms, analyzing measurement statistics, and validating quantum advantage claims.
+                </p>
+            </div>
+        </section>
+
+        <!-- Exercise 1: Probability Distributions -->
+        <section class="card" id="distributionsExercise">
+            <div class="card-header">
+                <h2><i class="fas fa-chart-line"></i> Exercise 1: Probability Distributions</h2>
+                <p>Explore discrete and continuous probability distributions</p>
+            </div>
+            <div class="card-body">
+                <div class="theory-box">
+                    <h3>Theory: Probability Distributions</h3>
+                    <p>
+                        A probability distribution assigns probabilities to all possible outcomes of a random variable.
+                        For a discrete random variable X with outcomes {x₁, x₂, ..., xₙ}, the probability mass function
+                        P(X = xᵢ) must satisfy:
+                    </p>
+                    <div class="math-equation">
+                        $$\sum_{i=1}^{n} P(X = x_i) = 1, \quad P(X = x_i) \geq 0$$
+                    </div>
+                    <p>
+                        <strong>Binomial Distribution:</strong> Models n independent trials with success probability p.
+                        $$P(X = k) = \binom{n}{k} p^k (1-p)^{n-k}$$
+                    </p>
+                    <p>
+                        <strong>Normal Distribution:</strong> Continuous distribution characterized by mean μ and variance σ².
+                        $$f(x) = \frac{1}{\sigma\sqrt{2\pi}} e^{-\frac{(x-\mu)^2}{2\sigma^2}}$$
+                    </p>
+                </div>
+
+                <div class="exercise-content">
+                    <h3>Interactive Exploration</h3>
+                    <p>Select a distribution type and adjust parameters to see how the distribution changes.</p>
+
+                    <div class="form-group">
+                        <label for="distribution-type">Distribution Type:</label>
+                        <select id="distribution-type" name="distributionType" aria-label="Select distribution type">
+                            <option value="binomial">Binomial (n trials, probability p)</option>
+                            <option value="uniform">Uniform (discrete)</option>
+                            <option value="normal">Normal (Gaussian)</option>
+                            <option value="poisson">Poisson</option>
+                        </select>
+                    </div>
+
+                    <div id="binomial-params" class="param-group">
+                        <div class="form-group">
+                            <label for="trials-n">Number of trials (n):</label>
+                            <input type="number" id="trials-n" name="trialsN" aria-label="Number of trials" 
+                                   min="1" max="20" value="10">
+                        </div>
+                        <div class="form-group">
+                            <label for="prob-p">Success probability (p):</label>
+                            <input type="range" id="prob-p" name="probP" aria-label="Success probability" 
+                                   min="0" max="1" step="0.01" value="0.5">
+                            <span id="prob-p-display">0.50</span>
+                        </div>
+                    </div>
+
+                    <div id="normal-params" class="param-group" style="display:none;">
+                        <div class="form-group">
+                            <label for="mean-mu">Mean (μ):</label>
+                            <input type="number" id="mean-mu" name="meanMu" aria-label="Distribution mean" 
+                                   value="0" step="0.5">
+                        </div>
+                        <div class="form-group">
+                            <label for="std-sigma">Standard deviation (σ):</label>
+                            <input type="number" id="std-sigma" name="stdSigma" aria-label="Standard deviation" 
+                                   min="0.1" value="1" step="0.1">
+                        </div>
+                    </div>
+
+                    <div id="poisson-params" class="param-group" style="display:none;">
+                        <div class="form-group">
+                            <label for="lambda">Rate parameter (λ):</label>
+                            <input type="number" id="lambda" name="lambdaRate" aria-label="Poisson rate parameter" 
+                                   min="0.1" value="3" step="0.5">
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary" id="plot-distribution-btn">
+                        <i class="fas fa-chart-bar"></i> Plot Distribution
+                    </button>
+
+                    <canvas id="distributionCanvas" class="math-canvas" width="600" height="400" 
+                            aria-label="Probability distribution visualization"></canvas>
+
+                    <div class="result-box">
+                        <h4>Statistics</h4>
+                        <div id="distribution-stats" class="result-content">
+                            <p><strong>Mean (E[X]):</strong> <span id="stat-mean">-</span></p>
+                            <p><strong>Variance (Var[X]):</strong> <span id="stat-variance">-</span></p>
+                            <p><strong>Std Deviation (σ):</strong> <span id="stat-std">-</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Exercise 2: Born Rule & Quantum Measurement -->
+        <section class="card" id="bornRuleExercise">
+            <div class="card-header">
+                <h2><i class="fas fa-bullseye"></i> Exercise 2: Born Rule & Quantum Measurement</h2>
+                <p>Calculate measurement probabilities from quantum states</p>
+            </div>
+            <div class="card-body">
+                <div class="theory-box">
+                    <h3>Theory: The Born Rule</h3>
+                    <p>
+                        The <strong>Born rule</strong> is the cornerstone of quantum measurement. For a quantum state |ψ⟩,
+                        the probability of measuring outcome |φ⟩ is:
+                    </p>
+                    <div class="math-equation">
+                        $$P(\phi) = |\langle \phi | \psi \rangle|^2$$
+                    </div>
+                    <p>
+                        For a qubit in state |ψ⟩ = α|0⟩ + β|1⟩ where |α|² + |β|² = 1, measuring in the computational basis yields:
+                    </p>
+                    <div class="math-equation">
+                        $$P(|0\rangle) = |\alpha|^2, \quad P(|1\rangle) = |\beta|^2$$
+                    </div>
+                    <p>
+                        <strong>Key Insight:</strong> Measurement collapses the superposition, giving a definite classical outcome
+                        with probability determined by the amplitude's magnitude squared.
+                    </p>
+                </div>
+
+                <div class="exercise-content">
+                    <h3>Qubit State Measurement</h3>
+                    <p>Enter a qubit state |ψ⟩ = α|0⟩ + β|1⟩ using complex amplitudes.</p>
+
+                    <div class="amplitude-inputs">
+                        <div class="complex-input-group">
+                            <h4>Amplitude α (for |0⟩)</h4>
+                            <label for="alpha-real">Real part:</label>
+                            <input type="number" id="alpha-real" name="alphaReal" aria-label="Alpha amplitude real part" 
+                                   value="0.707" step="0.001">
+                            <label for="alpha-imag">Imaginary part:</label>
+                            <input type="number" id="alpha-imag" name="alphaImag" aria-label="Alpha amplitude imaginary part" 
+                                   value="0" step="0.001">
+                        </div>
+
+                        <div class="complex-input-group">
+                            <h4>Amplitude β (for |1⟩)</h4>
+                            <label for="beta-real">Real part:</label>
+                            <input type="number" id="beta-real" name="betaReal" aria-label="Beta amplitude real part" 
+                                   value="0.707" step="0.001">
+                            <label for="beta-imag">Imaginary part:</label>
+                            <input type="number" id="beta-imag" name="betaImag" aria-label="Beta amplitude imaginary part" 
+                                   value="0" step="0.001">
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary" id="compute-born-btn">
+                        <i class="fas fa-calculator"></i> Calculate Probabilities
+                    </button>
+
+                    <canvas id="bornCanvas" class="math-canvas" width="600" height="400" 
+                            aria-label="Born rule probability visualization"></canvas>
+
+                    <div class="result-box">
+                        <h4>Measurement Outcomes</h4>
+                        <div id="born-result" class="result-content">
+                            <p><strong>State Normalization:</strong> <span id="norm-check">-</span></p>
+                            <p><strong>P(|0⟩) = |α|²:</strong> <span id="prob-0">-</span></p>
+                            <p><strong>P(|1⟩) = |β|²:</strong> <span id="prob-1">-</span></p>
+                            <p><strong>Relative Phase:</strong> <span id="relative-phase">-</span></p>
+                        </div>
+                    </div>
+
+                    <div class="simulation-controls">
+                        <h4>Simulate Measurements</h4>
+                        <label for="num-shots">Number of shots:</label>
+                        <input type="number" id="num-shots" name="numShots" aria-label="Number of measurement shots" 
+                               min="10" max="10000" value="1000" step="10">
+                        <button class="btn btn-secondary" id="simulate-btn">
+                            <i class="fas fa-play"></i> Run Simulation
+                        </button>
+                        <div id="simulation-result"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Exercise 3: Bayesian Inference -->
+        <section class="card" id="bayesianExercise">
+            <div class="card-header">
+                <h2><i class="fas fa-brain"></i> Exercise 3: Bayesian Inference & Conditional Probability</h2>
+                <p>Apply Bayes' theorem to update beliefs based on evidence</p>
+            </div>
+            <div class="card-body">
+                <div class="theory-box">
+                    <h3>Theory: Bayes' Theorem</h3>
+                    <p>
+                        <strong>Bayes' theorem</strong> allows us to update prior beliefs based on observed evidence:
+                    </p>
+                    <div class="math-equation">
+                        $$P(A|B) = \frac{P(B|A) \cdot P(A)}{P(B)}$$
+                    </div>
+                    <p>
+                        Where:
+                        <ul>
+                            <li>P(A|B) = <strong>Posterior probability</strong> (belief after observing B)</li>
+                            <li>P(B|A) = <strong>Likelihood</strong> (probability of observing B given A)</li>
+                            <li>P(A) = <strong>Prior probability</strong> (initial belief)</li>
+                            <li>P(B) = <strong>Evidence</strong> (marginal probability of B)</li>
+                        </ul>
+                    </p>
+                    <p>
+                        <strong>Quantum Application:</strong> Bayesian methods are used in quantum state tomography,
+                        quantum error correction syndrome decoding, and variational quantum algorithms.
+                    </p>
+                </div>
+
+                <div class="exercise-content">
+                    <h3>Medical Test Example</h3>
+                    <p>
+                        A disease affects 1% of the population. A test has 95% sensitivity (true positive rate) and
+                        90% specificity (true negative rate). If someone tests positive, what's the probability they have the disease?
+                    </p>
+
+                    <div class="form-group">
+                        <label for="prior">Prior probability P(Disease):</label>
+                        <input type="range" id="prior" name="priorProb" aria-label="Prior probability" 
+                               min="0" max="0.5" step="0.001" value="0.01">
+                        <span id="prior-display">1.0%</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="sensitivity">Sensitivity P(Positive|Disease):</label>
+                        <input type="range" id="sensitivity" name="sensitivity" aria-label="Test sensitivity" 
+                               min="0" max="1" step="0.01" value="0.95">
+                        <span id="sensitivity-display">95%</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="specificity">Specificity P(Negative|No Disease):</label>
+                        <input type="range" id="specificity" name="specificity" aria-label="Test specificity" 
+                               min="0" max="1" step="0.01" value="0.90">
+                        <span id="specificity-display">90%</span>
+                    </div>
+
+                    <button class="btn btn-primary" id="compute-bayes-btn">
+                        <i class="fas fa-calculator"></i> Calculate Posterior
+                    </button>
+
+                    <canvas id="bayesCanvas" class="math-canvas" width="600" height="400" 
+                            aria-label="Bayesian inference visualization"></canvas>
+
+                    <div class="result-box">
+                        <h4>Bayesian Analysis</h4>
+                        <div id="bayes-result" class="result-content">
+                            <p><strong>P(Positive):</strong> <span id="prob-positive">-</span></p>
+                            <p><strong>P(Disease|Positive):</strong> <span id="posterior">-</span></p>
+                            <p><strong>Interpretation:</strong> <span id="bayes-interpretation">-</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Exercise 4: Statistical Analysis -->
+        <section class="card" id="statisticsExercise">
+            <div class="card-header">
+                <h2><i class="fas fa-chart-pie"></i> Exercise 4: Statistical Analysis of Measurement Data</h2>
+                <p>Analyze quantum measurement data with expectation values and uncertainties</p>
+            </div>
+            <div class="card-body">
+                <div class="theory-box">
+                    <h3>Theory: Expectation Values & Uncertainty</h3>
+                    <p>
+                        For an observable O with eigenvalues {λᵢ} and corresponding probabilities {pᵢ}, the
+                        <strong>expectation value</strong> is:
+                    </p>
+                    <div class="math-equation">
+                        $$\langle O \rangle = \sum_i p_i \lambda_i = \text{Tr}(\rho O)$$
+                    </div>
+                    <p>
+                        The <strong>variance</strong> quantifies uncertainty:
+                    </p>
+                    <div class="math-equation">
+                        $$\text{Var}(O) = \langle O^2 \rangle - \langle O \rangle^2$$
+                        $$\Delta O = \sqrt{\text{Var}(O)}$$
+                    </div>
+                    <p>
+                        <strong>Heisenberg Uncertainty Principle:</strong> For non-commuting observables A and B:
+                    </p>
+                    <div class="math-equation">
+                        $$\Delta A \cdot \Delta B \geq \frac{1}{2}|\langle [A,B] \rangle|$$
+                    </div>
+                </div>
+
+                <div class="exercise-content">
+                    <h3>Measurement Data Analysis</h3>
+                    <p>Enter measurement outcomes and their frequencies to calculate statistics.</p>
+
+                    <div id="measurement-data-input">
+                        <h4>Measurement Outcomes</h4>
+                        <p>Format: value, frequency (one per line)</p>
+                        <textarea id="data-input" name="dataInput" aria-label="Measurement data input" 
+                                  rows="8" cols="30" placeholder="0, 456&#10;1, 544">0, 456
+1, 544</textarea>
+                    </div>
+
+                    <button class="btn btn-primary" id="analyze-data-btn">
+                        <i class="fas fa-chart-bar"></i> Analyze Data
+                    </button>
+
+                    <canvas id="statsCanvas" class="math-canvas" width="600" height="400" 
+                            aria-label="Statistical analysis visualization"></canvas>
+
+                    <div class="result-box">
+                        <h4>Statistical Results</h4>
+                        <div id="stats-result" class="result-content">
+                            <p><strong>Total Measurements:</strong> <span id="total-measurements">-</span></p>
+                            <p><strong>Mean ⟨O⟩:</strong> <span id="mean-value">-</span></p>
+                            <p><strong>Variance Var(O):</strong> <span id="variance-value">-</span></p>
+                            <p><strong>Std Deviation ΔO:</strong> <span id="std-dev-value">-</span></p>
+                            <p><strong>Standard Error:</strong> <span id="std-error">-</span></p>
+                        </div>
+                    </div>
+
+                    <div class="hypothesis-test">
+                        <h4>Hypothesis Testing</h4>
+                        <p>Test if the observed mean differs significantly from a theoretical value.</p>
+                        <label for="expected-value">Expected mean:</label>
+                        <input type="number" id="expected-value" name="expectedValue" aria-label="Expected mean value" 
+                               value="0.5" step="0.01">
+                        <button class="btn btn-secondary" id="hypothesis-test-btn">
+                            <i class="fas fa-vial"></i> Run Hypothesis Test
+                        </button>
+                        <div id="hypothesis-result"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Summary -->
+        <section class="summary-section">
+            <h2>Key Takeaways for Quantum Computing</h2>
+            <div class="takeaway-grid">
+                <div class="takeaway-card">
+                    <h3><i class="fas fa-dice"></i> Probabilistic Nature</h3>
+                    <p>Quantum measurements are inherently probabilistic, governed by the Born rule |⟨φ|ψ⟩|².</p>
+                </div>
+                <div class="takeaway-card">
+                    <h3><i class="fas fa-chart-line"></i> Statistical Analysis</h3>
+                    <p>Analyzing measurement statistics requires understanding expectation values, variance, and standard errors.</p>
+                </div>
+                <div class="takeaway-card">
+                    <h3><i class="fas fa-balance-scale"></i> Bayesian Methods</h3>
+                    <p>Bayesian inference is crucial for quantum state tomography and error correction syndrome decoding.</p>
+                </div>
+                <div class="takeaway-card">
+                    <h3><i class="fas fa-wave-square"></i> Uncertainty Principle</h3>
+                    <p>Heisenberg's uncertainty principle quantifies fundamental limits on measurement precision.</p>
+                </div>
+                <div class="takeaway-card">
+                    <h3><i class="fas fa-vial"></i> Hypothesis Testing</h3>
+                    <p>Statistical tests validate quantum advantage claims and verify algorithm correctness.</p>
+                </div>
+                <div class="takeaway-card">
+                    <h3><i class="fas fa-bullseye"></i> Shot Noise</h3>
+                    <p>Finite sampling introduces statistical uncertainty: error scales as 1/√N for N measurements.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- External Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+
+    <!-- Shared Utilities -->
+    <script src="../../../../shared/js/visualization-utils.js"></script>
+    <script src="../../../../shared/js/animation-controller.js"></script>
+
+    <!-- Exercise Modules -->
+    <script src="probability-controller.js"></script>
+    <script src="distribution-calculator.js"></script>
+    <script src="main.js"></script>
+
+    <!-- Render Math -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            renderMathInElement(document.body, {
+                delimiters: [
+                    {left: "$$", right: "$$", display: true},
+                    {left: "$", right: "$", display: false}
+                ]
+            });
+        });
+    </script>
+</body>
+</html>

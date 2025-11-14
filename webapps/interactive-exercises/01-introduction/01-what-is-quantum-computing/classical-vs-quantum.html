@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Interactive exploration of the fundamental differences between classical and quantum computing">
+    <title>Classical vs Quantum Computing - Interactive Exercise</title>
+    
+    <!-- External Libraries -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+    
+    <!-- Shared Styles -->
+    <link rel="stylesheet" href="../../shared/styles/common.css">
+    
+    <!-- Exercise-Specific Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="page-header">
+            <h1><i class="fas fa-microchip"></i> Classical vs Quantum Computing</h1>
+            <p class="subtitle">Interactive exploration of the fundamental differences</p>
+            <div class="breadcrumb">
+                <a href="../../../index.html">Home</a> &raquo; 
+                <a href="../../index.html">Exercises</a> &raquo; 
+                <span>Classical vs Quantum</span>
+            </div>
+        </header>
+
+        <!-- Exercise 1: Bit vs Qubit -->
+        <section class="card">
+            <div class="card-header">
+                <h2><i class="fas fa-cube"></i> Exercise 1: Classical Bits vs Quantum Bits (Qubits)</h2>
+            </div>
+            <div class="card-body">
+                <p class="description">
+                    In classical computing, a bit can be either 0 or 1. In quantum computing, a qubit can exist in a 
+                    <strong>superposition</strong> of both states simultaneously until measured.
+                </p>
+
+                <div class="interactive-section">
+                    <h3>Interactive Bit States</h3>
+                    <p class="help-text">
+                        <i class="fas fa-hand-pointer"></i> 
+                        Click on the boxes to toggle between states. Classical bits must be in one state, 
+                        while quantum bits can be in both!
+                    </p>
+                    
+                    <div class="bit-visualizer">
+                        <div>
+                            <p class="text-center" style="font-weight: 600; color: var(--primary-color);">Classical Bit</p>
+                            <div class="bit-box classical" id="classical-bit" role="button" tabindex="0" 
+                                 aria-label="Classical bit - click to toggle between 0 and 1">0</div>
+                        </div>
+                        <div>
+                            <p class="text-center" style="font-weight: 600; color: var(--primary-color);">Quantum Bit (Qubit)</p>
+                            <div class="bit-box quantum" id="quantum-bit" role="button" tabindex="0"
+                                 aria-label="Quantum bit - click to toggle through states">
+                                <span style="position: absolute; font-size: 0.5em;">|0⟩ + |1⟩</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="bit-feedback" class="feedback-container" role="alert" aria-live="polite"></div>
+                </div>
+
+                <div class="interactive-section">
+                    <h3>Key Properties Comparison</h3>
+                    <div class="table-responsive">
+                        <table class="comparison-table">
+                            <thead>
+                                <tr>
+                                    <th>Property</th>
+                                    <th>Classical Bit</th>
+                                    <th>Quantum Bit (Qubit)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>States</strong></td>
+                                    <td>0 or 1 (definite)</td>
+                                    <td>0, 1, or superposition</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Measurement</strong></td>
+                                    <td>Always known</td>
+                                    <td>Collapses to 0 or 1</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Entanglement</strong></td>
+                                    <td>Independent</td>
+                                    <td>Can be correlated</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Information Density</strong></td>
+                                    <td>1 bit per unit</td>
+                                    <td>Exponentially more with n qubits</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Operations</strong></td>
+                                    <td>Boolean logic (AND, OR, NOT)</td>
+                                    <td>Unitary transformations (gates)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn-primary" id="quiz1-btn">
+                        <i class="fas fa-question-circle"></i> Test Your Knowledge
+                    </button>
+                </div>
+                <div id="quiz1-feedback" class="feedback-container" role="alert"></div>
+            </div>
+        </section>
+
+        <!-- Exercise 2: Computational Power -->
+        <section class="card">
+            <div class="card-header">
+                <h2><i class="fas fa-bolt"></i> Exercise 2: Computational Power Advantage</h2>
+            </div>
+            <div class="card-body">
+                <p class="description">
+                    Classical computers with <em>n</em> bits can represent <strong>one</strong> of 2<sup>n</sup> possible states at a time. 
+                    Quantum computers with <em>n</em> qubits can represent <strong>all</strong> 2<sup>n</sup> states simultaneously through superposition.
+                </p>
+
+                <div class="interactive-section">
+                    <h3>Computational Power Growth</h3>
+                    
+                    <div class="form-group">
+                        <label for="bitSlider">
+                            Number of bits/qubits: 
+                            <strong id="bitCount" class="highlight">3</strong>
+                        </label>
+                        <input type="range" id="bitSlider" class="power-slider" 
+                               min="1" max="20" value="3" step="1"
+                               aria-label="Adjust number of bits/qubits"
+                               aria-valuemin="1" aria-valuemax="20" aria-valuenow="3">
+                    </div>
+
+                    <div class="power-stats">
+                        <p>
+                            <i class="fas fa-desktop"></i> 
+                            <strong>Classical:</strong> 
+                            <span id="classicalStates" class="stat-value">8</span> states (one at a time)
+                        </p>
+                        <p>
+                            <i class="fas fa-atom"></i> 
+                            <strong>Quantum:</strong> 
+                            <span id="quantumStates" class="stat-value">8</span> states (simultaneously!)
+                        </p>
+                        <p class="advantage-highlight">
+                            <i class="fas fa-rocket"></i> 
+                            Advantage Factor: <span id="advantage">8</span>x
+                        </p>
+                    </div>
+
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="quantumBar" role="progressbar" 
+                             aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></div>
+                    </div>
+                    
+                    <div id="power-feedback" class="feedback-container" role="alert"></div>
+                </div>
+
+                <div class="info-box">
+                    <h4><i class="fas fa-lightbulb"></i> Why This Matters</h4>
+                    <p>
+                        This exponential advantage means that while a 300-qubit quantum computer could theoretically 
+                        represent more states than there are atoms in the universe, a classical computer would need 
+                        2<sup>300</sup> bits to represent those same states one at a time!
+                    </p>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn-primary" id="show-comparison">
+                        <i class="fas fa-chart-line"></i> Show Detailed Comparison
+                    </button>
+                    <button class="btn-primary" id="quiz2-btn">
+                        <i class="fas fa-calculator"></i> Calculate Power
+                    </button>
+                </div>
+                <div id="power-comparison" class="feedback-container"></div>
+                <div id="quiz2-feedback" class="feedback-container" role="alert"></div>
+            </div>
+        </section>
+
+        <!-- Exercise 3: Applications -->
+        <section class="card">
+            <div class="card-header">
+                <h2><i class="fas fa-lightbulb"></i> Exercise 3: Real-World Applications</h2>
+            </div>
+            <div class="card-body">
+                <p class="description">
+                    Different quantum properties enable different applications. Match each application to its primary quantum advantage.
+                </p>
+
+                <div class="interactive-section">
+                    <h3>Application Matching Challenge</h3>
+                    <p class="help-text">
+                        <i class="fas fa-info-circle"></i> 
+                        Click on each application to learn how quantum computing helps solve real-world problems.
+                    </p>
+
+                    <div class="matching-grid">
+                        <div class="matching-section">
+                            <h4>Applications:</h4>
+                            <div class="app-buttons">
+                                <button class="app-button" id="app-drug" data-app="drug-discovery">
+                                    <i class="fas fa-pills"></i> Drug Discovery
+                                </button>
+                                <button class="app-button" id="app-crypto" data-app="cryptography">
+                                    <i class="fas fa-lock"></i> Cryptography Breaking
+                                </button>
+                                <button class="app-button" id="app-opt" data-app="optimization">
+                                    <i class="fas fa-route"></i> Route Optimization
+                                </button>
+                                <button class="app-button" id="app-sim" data-app="simulation">
+                                    <i class="fas fa-flask"></i> Molecular Simulation
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="matching-section">
+                            <h4>Quantum Advantages:</h4>
+                            <div class="advantage-box">
+                                <i class="fas fa-expand-arrows-alt"></i> Superposition
+                            </div>
+                            <div class="advantage-box">
+                                <i class="fas fa-link"></i> Entanglement
+                            </div>
+                            <div class="advantage-box">
+                                <i class="fas fa-wave-square"></i> Interference
+                            </div>
+                            <div class="advantage-box">
+                                <i class="fas fa-tachometer-alt"></i> Exponential Speedup
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="app-info" class="feedback-container"></div>
+                </div>
+
+                <div class="stats-row">
+                    <div class="stat-box">
+                        <h3 id="match-score">0</h3>
+                        <p>Correct Matches</p>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn-primary" id="submit-matches">
+                        <i class="fas fa-check"></i> Submit Answers
+                    </button>
+                    <button class="btn-secondary" id="reset-matches">
+                        <i class="fas fa-redo"></i> Reset
+                    </button>
+                </div>
+                <div id="match-feedback" class="feedback-container" role="alert"></div>
+            </div>
+        </section>
+
+        <!-- Progress Summary -->
+        <section class="card summary-card">
+            <div class="card-body">
+                <h3 class="text-center">
+                    <i class="fas fa-chart-bar"></i> Your Progress
+                </h3>
+                <div id="overall-progress" class="stats-row"></div>
+                
+                <div class="info-box">
+                    <p class="text-center">
+                        <i class="fas fa-graduation-cap"></i> 
+                        <strong>Ready to continue?</strong> These concepts form the foundation of quantum computing. 
+                        Master them before moving on to the next topic!
+                    </p>
+                </div>
+                
+                <div class="button-group" style="justify-content: center;">
+                    <a href="../../01-introduction/02-foundational-quantum-mechanics/01-superposition/superposition.html" 
+                       class="btn-primary">
+                        <i class="fas fa-arrow-right"></i> Next: Superposition
+                    </a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- External Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+    
+    <!-- Shared Modules -->
+    <script src="../../shared/js/quantum-state.js"></script>
+    <script src="../../shared/js/visualization-utils.js"></script>
+    <script src="../../shared/js/quiz-interaction.js"></script>
+    <script src="../../shared/js/animation-controller.js"></script>
+    
+    <!-- Exercise-Specific Modules -->
+    <script src="bit-state-manager.js"></script>
+    <script src="computational-power.js"></script>
+    <script src="application-matcher.js"></script>
+    
+    <!-- Main Controller -->
+    <script src="main.js"></script>
+    
+    <!-- Render Math -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            renderMathInElement(document.body, {
+                delimiters: [
+                    {left: '$$', right: '$$', display: true},
+                    {left: '$', right: '$', display: false}
+                ]
+            });
+        });
+    </script>
+</body>
+</html>

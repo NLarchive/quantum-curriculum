@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Interactive Linear Algebra - Learn vectors, matrices, and transformations with visualizations">
+    <title>Linear Algebra - Interactive Exercise</title>
+    
+    <!-- External Libraries -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+    
+    <!-- Shared Styles -->
+    <link rel="stylesheet" href="../../../../shared/styles/common.css">
+    
+    <!-- Exercise-Specific Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="page-header">
+            <h1><i class="fas fa-cube"></i> Linear Algebra Fundamentals</h1>
+            <p class="subtitle">Explore vectors, matrices, and transformations visually</p>
+            <div class="breadcrumb">
+                <a href="../../../../index.html">Home</a> > 
+                <a href="../../../00-prerequisites/">Prerequisites</a> > 
+                <a href="../">Mathematics</a> > 
+                Linear Algebra
+            </div>
+        </header>
+
+        <!-- Educational Introduction -->
+        <section class="card introduction-section">
+            <div class="card-header">
+                <h2><i class="fas fa-graduation-cap"></i> Learning Objectives</h2>
+            </div>
+            <div class="card-body">
+                <p class="intro-text">
+                    Linear algebra forms the mathematical backbone of quantum computing. This interactive module 
+                    provides rigorous treatment of vector spaces, linear transformations, and spectral decomposition—
+                    concepts essential for understanding quantum state representation, unitary evolution, and 
+                    measurement theory. Designed for doctoral-level study, these exercises bridge abstract 
+                    mathematical formalism with computational visualization.
+                </p>
+                
+                <div class="objectives-box">
+                    <h3>What You Will Master</h3>
+                    <ul>
+                        <li><strong>Vector Representation:</strong> Geometric interpretation of quantum state vectors in Hilbert space, including magnitude, direction, and orthogonality</li>
+                        <li><strong>Linear Operations:</strong> Vector arithmetic (addition, scalar multiplication), inner products (expectation values), and orthogonal projections</li>
+                        <li><strong>Linear Transformations:</strong> Matrix representations of quantum gates, unitary operations, and their geometric interpretations</li>
+                        <li><strong>Spectral Theory:</strong> Eigenvalue decomposition, eigenvector analysis, and diagonalization—fundamental to understanding observable measurements and time evolution</li>
+                    </ul>
+                </div>
+
+                <div class="quantum-connection">
+                    <h3>Connection to Quantum Computing</h3>
+                    <p>
+                        In quantum mechanics, physical states are represented as vectors in complex Hilbert space, 
+                        observables as Hermitian operators (matrices), and time evolution as unitary transformations. 
+                        The mathematical tools you master here directly translate to:
+                    </p>
+                    <ul>
+                        <li><strong>State Vectors:</strong> |\(\psi\)⟩ = \(\alpha\)|0⟩ + \(\beta\)|1⟩ where \(\alpha, \beta \in \mathbb{C}\)</li>
+                        <li><strong>Quantum Gates:</strong> Unitary matrices U satisfying U<sup>†</sup>U = I</li>
+                        <li><strong>Measurement:</strong> Projection operators derived from spectral decomposition M = \(\sum_i \lambda_i |v_i\rangle\langle v_i|\)</li>
+                        <li><strong>Time Evolution:</strong> Schrödinger equation |\(\psi(t)\)⟩ = e<sup>-iHt/ℏ</sup>|\(\psi(0)\)⟩ governed by eigenvalues of Hamiltonian H</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Exercise 1: Vector Visualization -->
+        <section class="card" id="vectorExercise">
+            <div class="card-header">
+                <h2><i class="fas fa-arrows"></i> Exercise 1: Vector Fundamentals</h2>
+                <p>Visualize vectors in 2D space and understand components</p>
+            </div>
+            <div class="card-body">
+                <div class="theory-box">
+                    <h3>Mathematical Foundation</h3>
+                    <p>
+                        A vector <strong>v</strong> in ℝ² is an ordered pair (x, y) representing both magnitude and direction. 
+                        For quantum computing, this extends to complex vector spaces ℂⁿ where quantum state vectors reside.
+                    </p>
+                    
+                    <div class="key-formulas">
+                        <h4>Essential Formulas</h4>
+                        <ul>
+                            <li><strong>Magnitude (Norm):</strong> ||v|| = √(x² + y²) — In quantum mechanics, this must equal 1 (normalization)</li>
+                            <li><strong>Angle:</strong> θ = arctan(y/x) — Determines phase relationship in quantum states</li>
+                            <li><strong>Unit Vector:</strong> v̂ = v/||v|| — Normalized quantum state vector</li>
+                        </ul>
+                    </div>
+
+                    <div class="insight-box">
+                        <h4>Quantum Insight</h4>
+                        <p>
+                            In quantum computing, a single qubit state |\(\psi\)⟩ = \(\alpha\)|0⟩ + \(\beta\)|1⟩ 
+                            can be visualized as a vector on the Bloch sphere. The vector's magnitude (always 1 for pure states) 
+                            and direction (determined by angles θ and φ) completely specify the quantum state. Understanding 
+                            vector properties here prepares you for state vector manipulation in higher dimensions.
+                        </p>
+                    </div>
+                </div>
+                <!-- Vector Input -->
+                <div class="interactive-section">
+                    <h3>Create Your Vector</h3>
+                    <div class="vector-inputs">
+                        <div class="input-group">
+                            <label for="vec-x">X Component:</label>
+                            <input type="number" id="vec-x" name="vectorX" aria-label="Vector X component" value="3" step="0.1" min="-10" max="10">
+                        </div>
+                        <div class="input-group">
+                            <label for="vec-y">Y Component:</label>
+                            <input type="number" id="vec-y" name="vectorY" aria-label="Vector Y component" value="4" step="0.1" min="-10" max="10">
+                        </div>
+                        <button class="btn btn-primary" id="draw-vector-btn">
+                            <i class="fas fa-paint-brush"></i> Draw Vector
+                        </button>
+                    </div>
+
+                    <!-- Canvas for Vector Visualization -->
+                    <canvas id="vectorCanvas" class="math-canvas" width="500" height="500" aria-label="Vector visualization"></canvas>
+
+                    <!-- Vector Properties -->
+                    <div class="properties-box">
+                        <h4>Vector Properties</h4>
+                        <div class="property-row">
+                            <span>Magnitude (||v||):</span>
+                            <span id="vector-magnitude" class="property-value">5.0</span>
+                        </div>
+                        <div class="property-row">
+                            <span>Angle (θ):</span>
+                            <span id="vector-angle" class="property-value">53.1°</span>
+                        </div>
+                        <div class="property-row">
+                            <span>Unit Vector:</span>
+                            <span id="vector-unit" class="property-value">(0.6, 0.8)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Exercise 2: Vector Operations -->
+        <section class="card" id="operationsExercise">
+            <div class="card-header">
+                <h2><i class="fas fa-plus"></i> Exercise 2: Vector Operations</h2>
+                <p>Add, subtract, and compute dot products of vectors</p>
+            </div>
+            <div class="card-body">
+                <div class="theory-box">
+                    <h3>Mathematical Foundation</h3>
+                    <p>
+                        Vector operations define the algebraic structure of vector spaces. The inner product (dot product) 
+                        is particularly crucial in quantum mechanics for calculating probabilities and expectation values.
+                    </p>
+                    
+                    <div class="key-formulas">
+                        <h4>Core Operations</h4>
+                        <ul>
+                            <li><strong>Addition:</strong> v + w = (v<sub>x</sub> + w<sub>x</sub>, v<sub>y</sub> + w<sub>y</sub>) — Quantum superposition of states</li>
+                            <li><strong>Subtraction:</strong> v - w = (v<sub>x</sub> - w<sub>x</sub>, v<sub>y</sub> - w<sub>y</sub>) — State differences</li>
+                            <li><strong>Dot Product:</strong> v · w = v<sub>x</sub>w<sub>x</sub> + v<sub>y</sub>w<sub>y</sub> = ||v|| · ||w|| cos θ — Inner product ⟨ψ|φ⟩</li>
+                            <li><strong>Cross Product (2D):</strong> v × w = v<sub>x</sub>w<sub>y</sub> - v<sub>y</sub>w<sub>x</sub> — Determinant, area magnitude</li>
+                        </ul>
+                    </div>
+
+                    <div class="insight-box">
+                        <h4>Quantum Insight</h4>
+                        <p>
+                            <strong>Orthogonality:</strong> When v · w = 0, vectors are orthogonal. 
+                            In quantum mechanics, orthogonal states ⟨ψ|φ⟩ = 0 represent 
+                            perfectly distinguishable quantum states (e.g., |0⟩ and |1⟩).
+                        </p>
+                        <p>
+                            <strong>Born Rule:</strong> The probability of measuring state |ψ⟩ in state |φ⟩ is 
+                            P = |⟨φ|ψ⟩|², the squared magnitude of their inner product.
+                        </p>
+                        <p>
+                            <strong>Parallelism:</strong> When v × w = 0, vectors are parallel—
+                            representing states that differ only by a global phase (physically equivalent in quantum mechanics).
+                        </p>
+                    </div>
+                </div>
+                <div class="interactive-section">
+                    <h3>Vector Operations</h3>
+                    
+                    <!-- First Vector -->
+                    <div class="operation-container">
+                        <div class="vector-group">
+                            <h4>Vector A</h4>
+                            <div class="input-group">
+                                <label for="vec-a-x">X:</label>
+                                <input type="number" id="vec-a-x" name="vector1X" aria-label="Vector A X component" value="2" step="0.1">
+                            </div>
+                            <div class="input-group">
+                                <label for="vec-a-y">Y:</label>
+                                <input type="number" id="vec-a-y" name="vector1Y" aria-label="Vector A Y component" value="1" step="0.1">
+                            </div>
+                        </div>
+
+                        <!-- Operation Selector -->
+                        <div class="operation-selector">
+                            <label for="operation-type">Operation:</label>
+                            <select id="operation-type">
+                                <option value="add">Addition (A + B)</option>
+                                <option value="subtract">Subtraction (A - B)</option>
+                                <option value="dot">Dot Product (A · B)</option>
+                                <option value="cross">Cross Product (A × B)</option>
+                            </select>
+                        </div>
+
+                        <!-- Second Vector -->
+                        <div class="vector-group">
+                            <h4>Vector B</h4>
+                            <div class="input-group">
+                                <label for="vec-b-x">X:</label>
+                                <input type="number" id="vec-b-x" name="vector2X" aria-label="Vector B X component" value="3" step="0.1">
+                            </div>
+                            <div class="input-group">
+                                <label for="vec-b-y">Y:</label>
+                                <input type="number" id="vec-b-y" name="vector2Y" aria-label="Vector B Y component" value="2" step="0.1">
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary" id="compute-operation-btn">
+                        <i class="fas fa-calculator"></i> Compute
+                    </button>
+
+                    <!-- Operation Result Canvas -->
+                    <canvas id="operationCanvas" class="math-canvas" width="500" height="500" aria-label="Vector operation visualization"></canvas>
+
+                    <!-- Operation Result Box -->
+                    <div class="result-box">
+                        <h4>Result</h4>
+                        <div id="operation-result" class="result-content"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Exercise 3: Matrix Transformations -->
+        <section class="card" id="transformExercise">
+            <div class="card-header">
+                <h2><i class="fas fa-table"></i> Exercise 3: Matrix Transformations</h2>
+                <p>Apply linear transformations to vectors using matrices</p>
+            </div>
+            <div class="card-body">
+                <div class="theory-box">
+                    <h3>Mathematical Foundation</h3>
+                    <p>
+                        Linear transformations map vectors to vectors while preserving vector space structure. 
+                        In matrix form, transformation T is represented as multiplication: w = Tv. 
+                        For quantum computing, these transformations must be <strong>unitary</strong> to preserve probability.
+                    </p>
+                    
+                    <div class="key-formulas">
+                        <h4>Essential Transformations</h4>
+                        <ul>
+                            <li><strong>Identity:</strong> I = [[1, 0], [0, 1]] — Leaves state unchanged</li>
+                            <li><strong>Scaling:</strong> S = [[s<sub>x</sub>, 0], [0, s<sub>y</sub>]] — Changes amplitude (non-unitary)</li>
+                            <li><strong>Rotation:</strong> R<sub>θ</sub> = [[cos θ, -sin θ], [sin θ, cos θ]] — Unitary, preserves norm</li>
+                            <li><strong>Reflection:</strong> F = [[1, 0], [0, -1]] — Pauli Z gate in quantum computing</li>
+                            <li><strong>Shear:</strong> H = [[1, k], [0, 1]] — Non-unitary distortion</li>
+                        </ul>
+                    </div>
+
+                    <div class="key-formulas">
+                        <h4>Matrix Properties</h4>
+                        <ul>
+                            <li><strong>Determinant:</strong> det(A) = ad - bc — Measures area scaling factor</li>
+                            <li><strong>Trace:</strong> tr(A) = a + d — Sum of diagonal elements</li>
+                            <li><strong>Inverse:</strong> A<sup>-1</sup> = (1/det(A))[[d, -b], [-c, a]] — Reverses transformation</li>
+                            <li><strong>Unitarity:</strong> U<sup>†</sup>U = I where U<sup>†</sup> is conjugate transpose</li>
+                        </ul>
+                    </div>
+
+                    <div class="insight-box">
+                        <h4>Quantum Insight</h4>
+                        <p>
+                            <strong>Quantum Gates as Unitary Matrices:</strong> Every quantum gate is a unitary transformation. 
+                            The Hadamard gate H = (1/√2)[[1, 1], [1, -1]] 
+                            creates superposition by rotating basis states. The Pauli gates (X, Y, Z) are reflections/rotations on the Bloch sphere.
+                        </p>
+                        <p>
+                            <strong>Determinant = 1:</strong> Unitary matrices have |det(U)| = 1, 
+                            ensuring probability conservation. Non-unitary transformations (like scaling or shear) cannot represent physical quantum evolution.
+                        </p>
+                        <p>
+                            <strong>Basis Vectors:</strong> The columns of a transformation matrix show where basis vectors map. 
+                            For quantum gates, this reveals how |0⟩ and |1⟩ transform under the gate operation.
+                        </p>
+                    </div>
+                </div>
+                <div class="interactive-section">
+                    <h3>Apply Matrix Transformation</h3>
+
+                    <!-- Matrix Input -->
+                    <div class="matrix-input">
+                        <h4>2×2 Transformation Matrix</h4>
+                        <div class="matrix-grid">
+                            <input type="number" id="matrix-00" value="1" step="0.1" class="matrix-cell">
+                            <input type="number" id="matrix-01" value="0" step="0.1" class="matrix-cell">
+                            <input type="number" id="matrix-10" value="0" step="0.1" class="matrix-cell">
+                            <input type="number" id="matrix-11" value="1" step="0.1" class="matrix-cell">
+                        </div>
+                    </div>
+
+                    <!-- Preset Transformations -->
+                    <div class="preset-transforms">
+                        <h4>Preset Transformations</h4>
+                        <div class="button-group">
+                            <button class="btn btn-secondary" id="preset-identity">Identity</button>
+                            <button class="btn btn-secondary" id="preset-scale">Scale (2x)</button>
+                            <button class="btn btn-secondary" id="preset-rotate">Rotate (45°)</button>
+                            <button class="btn btn-secondary" id="preset-shear">Shear</button>
+                            <button class="btn btn-secondary" id="preset-reflect">Reflect</button>
+                        </div>
+                    </div>
+
+                    <!-- Input Vector -->
+                    <div class="vector-input-box">
+                        <h4>Input Vector</h4>
+                        <div class="input-group">
+                            <label for="transform-x">X:</label>
+                            <input type="number" id="transform-x" name="transformX" aria-label="Transform vector X component" value="1" step="0.1">
+                        </div>
+                        <div class="input-group">
+                            <label for="transform-y">Y:</label>
+                            <input type="number" id="transform-y" name="transformY" aria-label="Transform vector Y component" value="1" step="0.1">
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary" id="apply-transform-btn">
+                        <i class="fas fa-sync"></i> Apply Transformation
+                    </button>
+
+                    <!-- Transformation Visualization -->
+                    <canvas id="transformCanvas" class="math-canvas" width="500" height="500" aria-label="Matrix transformation visualization"></canvas>
+
+                    <!-- Transformation Result -->
+                    <div class="result-box">
+                        <h4>Transformation Details</h4>
+                        <div id="transformResult" class="result-content"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Exercise 4: Eigenvalues and Eigenvectors -->
+        <section class="card" id="eigenvalueExercise">
+            <div class="card-header">
+                <h2><i class="fas fa-infinity"></i> Exercise 4: Eigenvalues & Eigenvectors</h2>
+                <p>Understand eigenvalues, eigenvectors, and their meaning</p>
+            </div>
+            <div class="card-body">
+                <div class="theory-box">
+                    <h3>Mathematical Foundation</h3>
+                    <p>
+                        Eigenvalue decomposition reveals the intrinsic properties of linear transformations. For matrix A, 
+                        an eigenvector <strong>v</strong> satisfies Av = λv where 
+                        λ is the eigenvalue. This decomposition is central to quantum measurement theory and time evolution.
+                    </p>
+                    
+                    <div class="key-formulas">
+                        <h4>Spectral Decomposition Theory</h4>
+                        <ul>
+                            <li><strong>Characteristic Equation:</strong> det(A - λI) = 0 — Polynomial whose roots are eigenvalues</li>
+                            <li><strong>For 2×2 Matrix:</strong> λ² - tr(A)λ + det(A) = 0</li>
+                            <li><strong>Eigenvalue Formula:</strong> λ = (tr(A) ± √(tr(A)² - 4det(A)))/2</li>
+                            <li><strong>Eigenvector:</strong> Solve (A - λI)v = 0 for each eigenvalue λ</li>
+                            <li><strong>Spectral Decomposition:</strong> A = Σ<sub>i</sub> λ<sub>i</sub>|v<sub>i</sub>⟩⟨v<sub>i</sub>| (for Hermitian A)</li>
+                        </ul>
+                    </div>
+
+                    <div class="key-formulas">
+                        <h4>Special Cases</h4>
+                        <ul>
+                            <li><strong>Symmetric Matrices:</strong> Always have real eigenvalues and orthogonal eigenvectors</li>
+                            <li><strong>Rotation Matrices:</strong> Have complex conjugate eigenvalues e<sup>±iθ</sup></li>
+                            <li><strong>Diagonal Matrices:</strong> Eigenvalues = diagonal elements, eigenvectors = standard basis</li>
+                            <li><strong>Hermitian Matrices:</strong> Real eigenvalues, represent quantum observables</li>
+                        </ul>
+                    </div>
+
+                    <div class="insight-box">
+                        <h4>Quantum Insight</h4>
+                        <p>
+                            <strong>Measurement Postulate:</strong> When measuring observable A on state |ψ⟩, the possible 
+                            outcomes are the eigenvalues λ<sub>i</sub> of A. The probability of measuring λ<sub>i</sub> is 
+                            P(λ<sub>i</sub>) = |⟨v<sub>i</sub>|ψ⟩|² where |v<sub>i</sub>⟩ is the 
+                            corresponding eigenvector. After measurement, the state collapses to |v<sub>i</sub>⟩.
+                        </p>
+                        <p>
+                            <strong>Energy Eigenstates:</strong> The Hamiltonian H (energy operator) has energy eigenvalues E<sub>i</sub> 
+                            and energy eigenstates |E<sub>i</sub>⟩. Time evolution is governed by these: 
+                            e<sup>-iHt/ℏ</sup>|E<sub>i</sub>⟩ = e<sup>-iE<sub>i</sub>t/ℏ</sup>|E<sub>i</sub>⟩.
+                        </p>
+                        <p>
+                            <strong>Pauli Matrix Eigenvalues:</strong> The Pauli Z matrix [[1, 0], [0, -1]] 
+                            has eigenvalues ±1 corresponding to measurement outcomes of spin-up (|0⟩) and spin-down (|1⟩).
+                        </p>
+                        <p>
+                            <strong>Diagonalization:</strong> Any Hermitian operator can be diagonalized as 
+                            A = UDU<sup>†</sup> where D contains eigenvalues and U contains 
+                            eigenvectors. This is the foundation of the spectral theorem and quantum measurement theory.
+                        </p>
+                    </div>
+                </div>
+                <div class="interactive-section">
+                    <h3>Explore Eigenvalue Decomposition</h3>
+
+                    <!-- Quick Predefined Matrices -->
+                    <div class="preset-matrices">
+                        <h4>Preset Matrices</h4>
+                        <div class="button-group">
+                            <button class="btn btn-secondary" id="matrix-simple" data-matrix="diagonal">Simple (2,3)</button>
+                            <button class="btn btn-secondary" id="matrix-rotation" data-matrix="rotation">Rotation</button>
+                            <button class="btn btn-secondary" id="matrix-projection" data-matrix="symmetric">Projection</button>
+                            <button class="btn btn-secondary" id="matrix-custom" data-matrix="custom">Custom</button>
+                        </div>
+                    </div>
+
+                    <!-- Custom Matrix Input (if custom selected) -->
+                    <div id="custom-matrix-section" style="display:none;">
+                        <h4>Enter 2×2 Matrix</h4>
+                        <div class="matrix-grid">
+                            <input type="number" id="eig-matrix-00" name="matrix00" aria-label="Matrix element row 1 column 1" value="3" step="0.1" class="matrix-cell">
+                            <input type="number" id="eig-matrix-01" name="matrix01" aria-label="Matrix element row 1 column 2" value="1" step="0.1" class="matrix-cell">
+                            <input type="number" id="eig-matrix-10" name="matrix10" aria-label="Matrix element row 2 column 1" value="1" step="0.1" class="matrix-cell">
+                            <input type="number" id="eig-matrix-11" name="matrix11" aria-label="Matrix element row 2 column 2" value="3" step="0.1" class="matrix-cell">
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary" id="compute-eigenvalues-btn">
+                        <i class="fas fa-calculator"></i> Compute Eigenvalues
+                    </button>
+
+                    <!-- Eigenvalue Results -->
+                    <div class="result-box">
+                        <h4>Eigenvalues & Eigenvectors</h4>
+                        <div id="eigenvalue-result" class="result-content"></div>
+                    </div>
+
+                    <!-- Eigenvalue Visualization -->
+                    <canvas id="eigenvalueCanvas" class="math-canvas" width="500" height="500" aria-label="Eigenvalue visualization"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Summary Section -->
+        <section class="card summary-card" id="keyConcepts">
+            <div class="card-header">
+                <h2><i class="fas fa-lightbulb"></i> Key Takeaways for Quantum Computing</h2>
+            </div>
+            <div class="card-body">
+                <div class="takeaways-intro">
+                    <p>
+                        These linear algebra concepts directly translate to quantum computing formalism. 
+                        Master them deeply—they are the language quantum mechanics speaks.
+                    </p>
+                </div>
+                <ul class="takeaways-list">
+                    <li>
+                        <strong>Vector Spaces & Hilbert Space:</strong> Quantum states live in complex vector spaces (Hilbert spaces). 
+                        A qubit state |\(\psi\)⟩ = \(\alpha\)|0⟩ + \(\beta\)|1⟩ is a vector where |\(\alpha\)|² + |\(\beta\)|² = 1 
+                        (normalization condition). Multi-qubit states occupy tensor product spaces ℂ²<sup>⊗n</sup>.
+                    </li>
+                    <li>
+                        <strong>Inner Products & Born Rule:</strong> The inner product ⟨φ|ψ⟩ determines quantum measurement probabilities 
+                        via P = |⟨φ|ψ⟩|². Orthogonal states (⟨φ|ψ⟩ = 0) are perfectly distinguishable. 
+                        Expectation values of observables A are computed as ⟨ψ|A|ψ⟩.
+                    </li>
+                    <li>
+                        <strong>Unitary Transformations & Quantum Gates:</strong> All quantum evolution is governed by unitary matrices 
+                        U where U<sup>†</sup>U = I. The Hadamard, Pauli, CNOT, and Toffoli gates are unitary transformations 
+                        that preserve state norm (probability conservation). Non-unitary operations correspond to measurements or decoherence.
+                    </li>
+                    <li>
+                        <strong>Spectral Decomposition & Measurement:</strong> Observable operators are Hermitian matrices with real eigenvalues. 
+                        Measuring observable A yields eigenvalue λ<sub>i</sub> with probability |⟨v<sub>i</sub>|ψ⟩|², 
+                        collapsing the state to eigenvector |v<sub>i</sub>⟩. The spectral theorem guarantees orthogonal eigenbases.
+                    </li>
+                    <li>
+                        <strong>Matrix Diagonalization & Time Evolution:</strong> The time evolution operator U(t) = e<sup>-iHt/ℏ</sup> 
+                        is computed via diagonalization of the Hamiltonian H. Eigenstates of H are stationary states with 
+                        definite energy. Quantum algorithms exploit eigenvalue relationships (e.g., phase estimation, quantum simulation).
+                    </li>
+                    <li>
+                        <strong>Tensor Products & Entanglement:</strong> Multi-qubit systems require tensor product spaces. 
+                        The state |ψ⟩ ⊗ |φ⟩ represents two independent qubits. Entangled states like 
+                        (|00⟩ + |11⟩)/√2 cannot be written as tensor products—they exhibit non-classical correlations 
+                        that violate Bell inequalities and enable quantum teleportation and superdense coding.
+                    </li>
+                    <li>
+                        <strong>Linear Independence & Computational Basis:</strong> The computational basis {|0⟩, |1⟩} forms an orthonormal 
+                        basis for ℂ². Any qubit state can be expressed as a linear combination of basis states. 
+                        For n qubits, the basis has 2<sup>n</sup> elements {|x⟩ : x ∈ {0,1}<sup>n</sup>}, leading to exponential 
+                        quantum parallelism—the foundation of quantum computational advantage.
+                    </li>
+                </ul>
+            </div>
+        </section>
+    </div>
+
+    <!-- External Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+
+    <!-- Shared Modules -->
+    <script src="../../../../shared/js/visualization-utils.js"></script>
+    <script src="../../../../shared/js/animation-controller.js"></script>
+
+    <!-- Exercise Modules -->
+    <script src="vector-controller.js"></script>
+    <script src="matrix-controller.js"></script>
+    <script src="eigenvalue-calculator.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>

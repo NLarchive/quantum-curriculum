@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Interactive exploration of quantum measurement - wave function collapse, measurement bases, and extracting quantum information">
+    <title>Quantum Measurement - Interactive Exercise</title>
+    
+    <!-- External Libraries -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+    
+    <!-- Shared Styles -->
+    <link rel="stylesheet" href="../../shared/styles/common.css">
+    
+    <!-- Exercise-Specific Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="page-header">
+            <h1><i class="fas fa-binoculars"></i> Quantum Measurement</h1>
+            <p class="subtitle">Understanding how we extract information from quantum systems</p>
+            <div class="breadcrumb">
+                <a href="../../../../index.html">Home</a> &raquo; 
+                <a href="../../index.html">Exercises</a> &raquo; 
+                <a href="../index.html">Foundational Quantum Mechanics</a> &raquo; 
+                <span>Measurement</span>
+            </div>
+        </header>
+
+        <!-- Exercise 1: Wave Function Collapse -->
+        <section class="card">
+            <div class="card-header">
+                <h2><i class="fas fa-bolt"></i> Exercise 1: Wave Function Collapse</h2>
+                <p>Observe how measurement collapses the quantum state to a definite outcome</p>
+            </div>
+            <div class="card-body">
+                <p class="description">
+                    The quantum state before measurement is a superposition: $|\psi\rangle = \frac{1}{\sqrt{2}}(|0\rangle + |1\rangle)$.
+                    Upon measurement, the state collapses to either $|0\rangle$ or $|1\rangle$ with equal probability.
+                    Subsequent measurements always give the same result.
+                </p>
+
+                <div class="interactive-section">
+                    <h3>Collapse Demonstration</h3>
+                    <p class="help-text">
+                        <i class="fas fa-hand-pointer"></i> 
+                        Start with a superposition state and measure it. Notice how the second measurement gives the same result.
+                    </p>
+                    
+                    <div class="measurement-demo">
+                        <div id="measurement-outcome" class="measurement-outcome empty" role="status" aria-live="polite">
+                            Press a button to measure
+                        </div>
+                        
+                        <div class="button-group">
+                            <button class="btn btn-success" id="first-measure-btn">
+                                <i class="fas fa-search"></i> First Measurement
+                            </button>
+                            <button class="btn btn-success" id="second-measure-btn" disabled>
+                                <i class="fas fa-search"></i> Second Measurement
+                            </button>
+                            <button class="btn btn-secondary" id="reset-measure-btn">
+                                <i class="fas fa-redo"></i> Reset
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="measurement-history">
+                        <h4>Measurement History</h4>
+                        <ul id="history-list"></ul>
+                    </div>
+
+                    <div id="measure-feedback" class="feedback-box" role="alert" aria-live="polite"></div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn btn-info" id="explain-collapse-btn">
+                        <i class="fas fa-lightbulb"></i> Explain Collapse
+                    </button>
+                </div>
+                <div id="collapse-explanation" class="feedback-box" role="alert" aria-live="polite"></div>
+            </div>
+        </section>
+
+        <!-- Exercise 2: Measurement Bases -->
+        <section class="card">
+            <div class="card-header">
+                <h2><i class="fas fa-cube"></i> Exercise 2: Measuring in Different Bases</h2>
+                <p>Explore how measurement basis affects the outcomes of measuring superposition states</p>
+            </div>
+            <div class="card-body">
+                <p class="description">
+                    The famous $|+\rangle$ state is an equal superposition in the Z-basis:
+                    $$|+\rangle = \frac{1}{\sqrt{2}}(|0\rangle + |1\rangle)$$
+                    But in the X-basis, it's a definite state. Measuring in different bases gives different probabilities!
+                </p>
+
+                <div class="interactive-section">
+                    <h3>Basis Selection</h3>
+                    <div class="basis-selector">
+                        <label>Choose Measurement Basis:</label>
+                        <div class="basis-buttons">
+                            <button class="btn btn-primary" id="measure-z-btn" data-basis="z">
+                                <i class="fas fa-vertical-align-center"></i> Z-basis (|0⟩, |1⟩)
+                            </button>
+                            <button class="btn btn-primary" id="measure-x-btn" data-basis="x">
+                                <i class="fas fa-horizontal-align-center"></i> X-basis (|+⟩, |-⟩)
+                            </button>
+                            <button class="btn btn-primary" id="measure-y-btn" data-basis="y">
+                                <i class="fas fa-expand"></i> Y-basis
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="basis-result" class="measurement-demo"></div>
+                    
+                    <div id="basis-feedback" class="feedback-box" role="alert" aria-live="polite"></div>
+                </div>
+
+                <div class="interactive-section">
+                    <h3>Basis Comparison</h3>
+                    <div class="table-responsive">
+                        <table class="comparison-table">
+                            <thead>
+                                <tr>
+                                    <th>Basis</th>
+                                    <th>Eigenstates</th>
+                                    <th>P(outcome 0)</th>
+                                    <th>P(outcome 1)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Z</strong></td>
+                                    <td>|0⟩, |1⟩</td>
+                                    <td>50%</td>
+                                    <td>50%</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>X</strong></td>
+                                    <td>|+⟩, |-⟩</td>
+                                    <td>100%</td>
+                                    <td>0%</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Y</strong></td>
+                                    <td>|+i⟩, |-i⟩</td>
+                                    <td>50%</td>
+                                    <td>50%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn btn-info" id="explain-bases-btn">
+                        <i class="fas fa-lightbulb"></i> Explain Bases
+                    </button>
+                </div>
+                <div id="bases-explanation" class="feedback-box" role="alert" aria-live="polite"></div>
+            </div>
+        </section>
+
+        <!-- Exercise 3: Statistical Analysis -->
+        <section class="card">
+            <div class="card-header">
+                <h2><i class="fas fa-chart-bar"></i> Exercise 3: Statistical Measurement Analysis</h2>
+                <p>Run multiple measurements to verify probability distributions and quantum statistics</p>
+            </div>
+            <div class="card-body">
+                <p class="description">
+                    Individual quantum measurements are random, but running many measurements reveals the underlying 
+                    probability distribution. This exercise helps you verify quantum probabilities through statistical analysis.
+                </p>
+
+                <div class="interactive-section">
+                    <h3>Experiment Controls</h3>
+                    <div class="experiment-controls">
+                        <label for="shots-input">Number of Measurements:</label>
+                        <input type="number" id="shots-input" min="10" max="10000" value="1000" 
+                               aria-label="Number of measurements to perform">
+                        
+                        <button class="btn btn-primary" id="run-experiment-btn">
+                            <i class="fas fa-play"></i> Run Measurements
+                        </button>
+                        <button class="btn btn-secondary" id="reset-experiment-btn">
+                            <i class="fas fa-redo"></i> Reset
+                        </button>
+                    </div>
+                </div>
+
+                <div class="interactive-section">
+                    <h3>Measurement Progress</h3>
+                    <div class="experiment-progress" id="experiment-progress" style="display: none;">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+                        </div>
+                        <p id="progress-text">0%</p>
+                    </div>
+                </div>
+
+                <div class="interactive-section">
+                    <h3>Statistical Results</h3>
+                    <div id="statistics-display" class="statistics-display"></div>
+                    <div id="experiment-feedback" class="feedback-box" role="alert" aria-live="polite"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Summary and Key Concepts -->
+        <section class="card summary-card">
+            <div class="card-header">
+                <h2><i class="fas fa-graduation-cap"></i> Key Takeaways</h2>
+            </div>
+            <div class="card-body">
+                <ul>
+                    <li><strong>Measurement Postulate:</strong> Measuring an observable collapses the state to an eigenstate</li>
+                    <li><strong>Wave Function Collapse:</strong> Superposition becomes a definite state upon measurement</li>
+                    <li><strong>Probability Rule:</strong> Measurement probabilities are given by squared amplitude magnitudes</li>
+                    <li><strong>Measurement Basis:</strong> The same state yields different results in different bases</li>
+                    <li><strong>Determinism After Measurement:</strong> Repeated measurements of the same basis always yield the same result</li>
+                    <li><strong>Quantum Statistics:</strong> Need multiple measurements to reveal probability distributions</li>
+                    <li><strong>Information Extraction:</strong> Measurement is the only way to extract classical information from quantum systems</li>
+                </ul>
+
+                <div class="button-group">
+                    <button class="btn btn-primary" id="measurement-quiz-btn">
+                        <i class="fas fa-question-circle"></i> Take Quiz
+                    </button>
+                    <button class="btn btn-secondary" onclick="window.history.back()">
+                        <i class="fas fa-arrow-left"></i> Back
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Shared Scripts -->
+    <script src="../../shared/js/quantum-state.js"></script>
+    <script src="../../shared/js/visualization-utils.js"></script>
+    <script src="../../shared/js/animation-controller.js"></script>
+    <script src="../../shared/js/quiz-interaction.js"></script>
+
+    <!-- Exercise Scripts -->
+    <script src="measurement-controller.js"></script>
+    <script src="basis-selector.js"></script>
+    <script src="main.js"></script>
+
+    <!-- Math Rendering -->
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            renderMathInElement(document.body, {
+                delimiters: [
+                    {left: "$$", right: "$$", display: true},
+                    {left: "$", right: "$", display: false}
+                ]
+            });
+        });
+    </script>
+</body>
+</html>

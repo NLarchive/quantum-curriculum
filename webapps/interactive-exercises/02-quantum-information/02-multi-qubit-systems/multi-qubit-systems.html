@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Interactive exploration of multi-qubit quantum systems - tensor products, Bell states, GHZ states, and entanglement analysis">
+    <title>Multi-Qubit Systems - Interactive Exercise</title>
+    
+    <!-- External Libraries -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+    
+    <!-- Shared Styles -->
+    <link rel="stylesheet" href="../../../shared/styles/common.css">
+    
+    <!-- Exercise-Specific Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="page-header">
+            <h1><i class="fas fa-cubes"></i> Multi-Qubit Systems</h1>
+            <p class="subtitle">Exploring multiple qubits, tensor products, entanglement, and quantum correlations</p>
+            <div class="breadcrumb">
+                <a href="../../../../index.html">Home</a> &raquo; 
+                <a href="../../../index.html">Exercises</a> &raquo; 
+                <a href="../../index.html">Quantum Information</a> &raquo; 
+                <span>Multi-Qubit Systems</span>
+            </div>
+        </header>
+
+        <!-- Exercise 1: Tensor Products -->
+        <section class="card">
+            <div class="card-header">
+                <h2><i class="fas fa-project-diagram"></i> Exercise 1: Tensor Products of Qubits</h2>
+                <p>Combine single-qubit states using tensor products to create multi-qubit states</p>
+            </div>
+            <div class="card-body">
+                <p class="description">
+                    The tensor product (⊗) combines quantum states. For two qubits: 
+                    $$|\psi_1\rangle \otimes |\psi_2\rangle = |\psi_1\psi_2\rangle$$
+                    The resulting state space has dimension $2^n$ for $n$ qubits.
+                </p>
+
+                <div class="interactive-section">
+                    <h3>System Configuration</h3>
+                    <div class="control-group">
+                        <label for="num-qubits-select">Number of Qubits:</label>
+                        <select id="num-qubits-select">
+                            <option value="2">2 Qubits</option>
+                            <option value="3">3 Qubits</option>
+                        </select>
+                    </div>
+
+                    <div class="button-group">
+                        <button class="btn btn-primary" id="tensor-product-btn">
+                            <i class="fas fa-plus"></i> Create |+⟩ ⊗ |+⟩
+                        </button>
+                    </div>
+                </div>
+
+                <div class="interactive-section">
+                    <h3>Basis State Representation</h3>
+                    <div id="state-visualization"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Exercise 2: Entangled States -->
+        <section class="card">
+            <div class="card-header">
+                <h2><i class="fas fa-link"></i> Exercise 2: Creating Entangled States</h2>
+                <p>Create and explore famous entangled quantum states</p>
+            </div>
+            <div class="card-body">
+                <p class="description">
+                    Entangled states cannot be written as a simple tensor product. Bell states are the most famous 2-qubit entangled states.
+                    For 3 qubits, GHZ states represent maximum entanglement.
+                </p>
+
+                <div class="interactive-section">
+                    <h3>Bell States (2 Qubits)</h3>
+                    <div class="control-group">
+                        <label for="bell-type-select">Select Bell State:</label>
+                        <select id="bell-type-select">
+                            <option value="phi-plus">Φ⁺ = (|00⟩ + |11⟩)/√2</option>
+                            <option value="phi-minus">Φ⁻ = (|00⟩ - |11⟩)/√2</option>
+                            <option value="psi-plus">Ψ⁺ = (|01⟩ + |10⟩)/√2</option>
+                            <option value="psi-minus">Ψ⁻ = (|01⟩ - |10⟩)/√2</option>
+                        </select>
+                    </div>
+
+                    <button class="btn btn-success" id="bell-state-btn">
+                        <i class="fas fa-bolt"></i> Create Bell State
+                    </button>
+                </div>
+
+                <div class="interactive-section">
+                    <h3>GHZ States (3 Qubits)</h3>
+                    <p class="help-text">Maximum entanglement: |GHZ⟩ = (|000⟩ + |111⟩)/√2</p>
+                    <button class="btn btn-success" id="ghz-state-btn">
+                        <i class="fas fa-bolt"></i> Create GHZ State
+                    </button>
+                </div>
+
+                <div id="feedback-box" class="feedback-box" role="alert" aria-live="polite"></div>
+            </div>
+        </section>
+
+        <!-- Exercise 3: Measurement and Collapse -->
+        <section class="card">
+            <div class="card-header">
+                <h2><i class="fas fa-search"></i> Exercise 3: Measuring Multi-Qubit Systems</h2>
+                <p>Observe how measurement of entangled systems reveals correlations</p>
+            </div>
+            <div class="card-body">
+                <p class="description">
+                    When measuring an entangled system, the outcome of measuring one qubit is correlated with the outcomes of other qubits.
+                    This demonstrates non-local quantum correlations with no classical analogue.
+                </p>
+
+                <div class="interactive-section">
+                    <h3>Measurement Options</h3>
+                    <div class="button-group">
+                        <button class="btn btn-success" id="measure-full-btn">
+                            <i class="fas fa-search"></i> Measure All Qubits
+                        </button>
+                        <button class="btn btn-success" id="measure-first-btn">
+                            <i class="fas fa-search"></i> Measure First Qubit Only
+                        </button>
+                        <button class="btn btn-secondary" id="reset-measurement-btn">
+                            <i class="fas fa-redo"></i> Reset
+                        </button>
+                    </div>
+                </div>
+
+                <div class="interactive-section">
+                    <h3>Measurement Results</h3>
+                    <div id="measurement-results"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Exercise 4: Entanglement Analysis -->
+        <section class="card">
+            <div class="card-header">
+                <h2><i class="fas fa-chart-line"></i> Exercise 4: Quantifying Entanglement</h2>
+                <p>Analyze the degree of entanglement using entropy measures</p>
+            </div>
+            <div class="card-body">
+                <p class="description">
+                    The Von Neumann entropy of the reduced density matrix quantifies entanglement.
+                    An entropy of 0 means separable, while maximum entropy indicates maximum entanglement.
+                </p>
+
+                <div class="interactive-section">
+                    <h3>Entanglement Metrics</h3>
+                    <div id="entanglement-info"></div>
+
+                    <button class="btn btn-primary" id="analyze-entanglement-btn">
+                        <i class="fas fa-microscope"></i> Analyze Entanglement
+                    </button>
+                </div>
+
+                <div class="interactive-section">
+                    <div id="entanglement-analysis"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Summary and Key Concepts -->
+        <section class="card summary-card">
+            <div class="card-header">
+                <h2><i class="fas fa-graduation-cap"></i> Key Takeaways</h2>
+            </div>
+            <div class="card-body">
+                <ul>
+                    <li><strong>Tensor Product:</strong> Mathematical operation to combine quantum states: |ψ₁⟩ ⊗ |ψ₂⟩</li>
+                    <li><strong>Hilbert Space Dimension:</strong> For n qubits, the state space has dimension 2ⁿ</li>
+                    <li><strong>Entanglement:</strong> Quantum correlations that cannot be described by tensor products</li>
+                    <li><strong>Bell States:</strong> Four maximally entangled 2-qubit states forming a complete basis</li>
+                    <li><strong>GHZ States:</strong> Maximally entangled states for 3+ qubits</li>
+                    <li><strong>Measurement Correlations:</strong> Entangled systems show perfect correlations upon measurement</li>
+                    <li><strong>Von Neumann Entropy:</strong> Quantifies the degree of entanglement in a quantum system</li>
+                </ul>
+
+                <div class="button-group">
+                    <button class="btn btn-primary" id="multi-qubit-quiz-btn">
+                        <i class="fas fa-question-circle"></i> Take Quiz
+                    </button>
+                    <button class="btn btn-secondary" onclick="window.history.back()">
+                        <i class="fas fa-arrow-left"></i> Back
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Shared Scripts -->
+    <script src="../../../shared/js/quantum-state.js"></script>
+    <script src="../../../shared/js/visualization-utils.js"></script>
+
+    <!-- Exercise Scripts -->
+    <script src="multi-qubit-controller.js"></script>
+    <script src="main.js"></script>
+
+    <!-- Math Rendering -->
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            renderMathInElement(document.body, {
+                delimiters: [
+                    {left: "$$", right: "$$", display: true},
+                    {left: "$", right: "$", display: false}
+                ]
+            });
+        });
+    </script>
+</body>
+</html>

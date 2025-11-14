@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Study the laws of thermodynamics, entropy, and statistical mechanics foundations.">
+    <title>Thermodynamics</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="page-header">
+            <div>
+                <p class="eyebrow">Classical Physics • Thermodynamics</p>
+                <h1>Energy, Entropy & Thermal Systems</h1>
+                <p class="lead">Balance thermodynamic equations and systems. Master energy and entropy while earning points.</p>
+            </div>
+            <div class="header-badge">
+                <span>Current Module</span>
+                <strong>Thermodynamics</strong>
+            </div>
+        </header>
+
+        <section class="objectives-panel">
+            <div class="panel-heading">
+                <h2>Learning Objectives</h2>
+                <p>Understand energy conservation, entropy growth, and thermal equilibrium.</p>
+            </div>
+            <ul class="objective-list">
+                <li><span>➤</span> Apply the first law: ΔU = Q - W to track energy flow in systems.</li>
+                <li><span>➤</span> Quantify entropy change and understand irreversibility.</li>
+                <li><span>➤</span> Use the Boltzmann distribution for thermal populations.</li>
+                <li><span>➤</span> Analyze heat capacity and phase transitions.</li>
+                <li><span>➤</span> Connect thermodynamic limits to quantum decoherence and cooling requirements.</li>
+            </ul>
+        </section>
+
+        <section class="instructions-panel">
+            <h2>How the Game Works</h2>
+            <ol>
+                <li>A random thermodynamic <strong>scenario</strong> appears (First Law, Entropy Change, or Boltzmann Distribution).</li>
+                <li>Adjust both sliders to match the target energy or entropy values.</li>
+                <li>Click <strong>Evaluate Thermodynamics</strong> to check accuracy and earn points.</li>
+                <li>Build streaks and levels as you master energy balance and entropy.</li>
+                <li>Load new scenarios to explore all three thermodynamic domains.</li>
+            </ol>
+        </section>
+
+        <section class="game-wrapper">
+            <div class="game-metadata">
+                <div>
+                    <p class="label">Target Thermodynamic State</p>
+                    <div class="target-line">Scenario: <strong id="scenario-label">—</strong></div>
+                    <div class="target-line"><span id="property1-label">Property 1</span>: <strong id="target-value1">—</strong></div>
+                    <div class="target-line"><span id="property2-label">Property 2</span>: <strong id="target-value2">—</strong></div>
+                    <p class="hint">Each scenario tests a different thermodynamic principle and law.</p>
+                </div>
+                <div class="insight-card">
+                    <h3>Insight</h3>
+                    <p id="insight-text">Master the laws governing thermal and quantum systems.</p>
+                </div>
+            </div>
+
+            <div class="game-board">
+                <div class="control-card">
+                    <label for="value1-slider" id="property1-label">Property 1</label>
+                    <input type="range" id="value1-slider" min="0.5" max="8" step="0.05" value="4">
+                    <div class="slider-value"><span id="value1-display">4.00</span></div>
+                </div>
+                <div class="control-card">
+                    <label for="value2-slider" id="property2-label">Property 2</label>
+                    <input type="range" id="value2-slider" min="0.1" max="5" step="0.05" value="2.5">
+                    <div class="slider-value"><span id="value2-display">2.50</span></div>
+                </div>
+                <div class="action-card">
+                    <button id="deploy-btn">Evaluate Thermodynamics</button>
+                    <button id="next-target" class="ghost">New Scenario</button>
+                    <p id="feedback" class="feedback"></p>
+                </div>
+            </div>
+
+            <div class="stats-board">
+                <div class="stat-card">
+                    <span>Points</span>
+                    <strong id="points">0</strong>
+                </div>
+                <div class="stat-card">
+                    <span>Streak</span>
+                    <strong id="streak">0</strong>
+                </div>
+                <div class="stat-card">
+                    <span>Level</span>
+                    <strong id="level">1</strong>
+                </div>
+                <div class="stat-card">
+                    <span>Accuracy</span>
+                    <strong id="accuracy">0%</strong>
+                </div>
+            </div>
+
+            <div class="history-panel">
+                <h3>Evaluation History</h3>
+                <ul id="pulse-history"></ul>
+            </div>
+        </section>
+
+        <section class="insights-panel">
+            <h2>Insights & Takeaways</h2>
+            <div class="insight-grid">
+                <article>
+                    <h3>Energy Conservation</h3>
+                    <p>The first law states that energy is conserved: heat and work transform internal energy. Quantum gates respect this principle.</p>
+                </article>
+                <article>
+                    <h3>Entropy & Irreversibility</h3>
+                    <p>Entropy increases in isolated systems, defining the arrow of time. This limits quantum gate fidelity and requires cooling.</p>
+                </article>
+                <article>
+                    <h3>Thermal Populations</h3>
+                    <p>The Boltzmann distribution governs which energy levels are populated. Qubits must be kept cold to stay in their ground states.</p>
+                </article>
+            </div>
+        </section>
+    </div>
+    <script type="module" src="main.js"></script>
+</body>
+</html>
+<body>
+    <header>
+        <h1>Thermodynamics</h1>
+        <p>Learn the laws of thermodynamics and statistical mechanics.</p>
+    </header>
+    <main>
+        <section id="quiz">
+            <h2>Quiz</h2>
+            <div class="question">
+                <p>1. What is the first law of thermodynamics?</p>
+                <label><input type="radio" name="q1" value="ΔU = Q - W"> ΔU = Q - W</label><br>
+                <label><input type="radio" name="q1" value="Entropy increases"> Entropy increases</label><br>
+                <label><input type="radio" name="q1" value="Absolute zero"> Absolute zero</label><br>
+            </div>
+            <div class="question">
+                <p>2. What does the second law state?</p>
+                <label><input type="radio" name="q2" value="Entropy increases"> Entropy increases</label><br>
+                <label><input type="radio" name="q2" value="Energy conserved"> Energy conserved</label><br>
+                <label><input type="radio" name="q2" value="Heat flows"> Heat flows</label><br>
+            </div>
+            <div class="question">
+                <p>3. What is the Boltzmann distribution?</p>
+                <label><input type="radio" name="q3" value="P(E) ∝ e^{-E/kT}"> P(E) ∝ e^{-E/kT}</label><br>
+                <label><input type="radio" name="q3" value="P(E) ∝ E/kT"> P(E) ∝ E/kT</label><br>
+                <label><input type="radio" name="q3" value="P(E) ∝ 1/E"> P(E) ∝ 1/E</label><br>
+            </div>
+            <button id="submit">Submit</button>
+            <div id="result"></div>
+        </section>
+    </main>
+    <script src="main.js"></script>
+</body>
+</html>

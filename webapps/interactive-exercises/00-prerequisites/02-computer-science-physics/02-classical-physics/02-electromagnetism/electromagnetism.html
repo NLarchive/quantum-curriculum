@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn electric and magnetic fields, Maxwell equations, and electromagnetic waves.">
+    <title>Electromagnetism</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="page-header">
+            <div>
+                <p class="eyebrow">Classical Physics • Electromagnetism</p>
+                <h1>Electric & Magnetic Fields</h1>
+                <p class="lead">Calibrate field parameters to match target configurations. Master electromagnetism while earning points.</p>
+            </div>
+            <div class="header-badge">
+                <span>Current Module</span>
+                <strong>Electromagnetism</strong>
+            </div>
+        </header>
+
+        <section class="objectives-panel">
+            <div class="panel-heading">
+                <h2>Learning Objectives</h2>
+                <p>Understand electric and magnetic field principles and their quantum applications.</p>
+            </div>
+            <ul class="objective-list">
+                <li><span>➤</span> Apply Coulomb's law to compute electrostatic forces between charges.</li>
+                <li><span>➤</span> Calculate electric field strength and its dependence on source charge.</li>
+                <li><span>➤</span> Analyze magnetic forces on current-carrying conductors.</li>
+                <li><span>➤</span> Connect Maxwell's equations to electromagnetic waves and photons.</li>
+                <li><span>➤</span> Relate classical fields to quantum observables in photonic systems.</li>
+            </ul>
+        </section>
+
+        <section class="instructions-panel">
+            <h2>How the Game Works</h2>
+            <ol>
+                <li>A random <strong>field scenario</strong> appears (Coulomb Force, Electric Field, or Magnetic Interaction).</li>
+                <li>Adjust both sliders to match the target field parameters.</li>
+                <li>Click <strong>Evaluate Field</strong> to check accuracy and earn points.</li>
+                <li>Maintain streaks to level up; each round reveals a new insight about fields.</li>
+                <li>Load fresh scenarios to master all three electromagnetic domains.</li>
+            </ol>
+        </section>
+
+        <section class="game-wrapper">
+            <div class="game-metadata">
+                <div>
+                    <p class="label">Target Configuration</p>
+                    <div class="target-line">Scenario: <strong id="scenario-label">—</strong></div>
+                    <div class="target-line"><span id="property1-label">Property 1</span>: <strong id="target-value1">—</strong></div>
+                    <div class="target-line"><span id="property2-label">Property 2</span>: <strong id="target-value2">—</strong></div>
+                    <p class="hint">Each scenario tests your grasp of classical electromagnetic relationships.</p>
+                </div>
+                <div class="insight-card">
+                    <h3>Insight</h3>
+                    <p id="insight-text">Discover how charges and currents create fields.</p>
+                </div>
+            </div>
+
+            <div class="game-board">
+                <div class="control-card">
+                    <label for="value1-slider" id="property1-label">Property 1</label>
+                    <input type="range" id="value1-slider" min="0.1" max="4" step="0.05" value="2">
+                    <div class="slider-value"><span id="value1-display">2.00</span></div>
+                </div>
+                <div class="control-card">
+                    <label for="value2-slider" id="property2-label">Property 2</label>
+                    <input type="range" id="value2-slider" min="0.1" max="3" step="0.05" value="1.5">
+                    <div class="slider-value"><span id="value2-display">1.50</span></div>
+                </div>
+                <div class="action-card">
+                    <button id="deploy-btn">Evaluate Field</button>
+                    <button id="next-target" class="ghost">New Scenario</button>
+                    <p id="feedback" class="feedback"></p>
+                </div>
+            </div>
+
+            <div class="stats-board">
+                <div class="stat-card">
+                    <span>Points</span>
+                    <strong id="points">0</strong>
+                </div>
+                <div class="stat-card">
+                    <span>Streak</span>
+                    <strong id="streak">0</strong>
+                </div>
+                <div class="stat-card">
+                    <span>Level</span>
+                    <strong id="level">1</strong>
+                </div>
+                <div class="stat-card">
+                    <span>Accuracy</span>
+                    <strong id="accuracy">0%</strong>
+                </div>
+            </div>
+
+            <div class="history-panel">
+                <h3>Calibration History</h3>
+                <ul id="pulse-history"></ul>
+            </div>
+        </section>
+
+        <section class="insights-panel">
+            <h2>Insights & Takeaways</h2>
+            <div class="insight-grid">
+                <article>
+                    <h3>Coulomb's Law</h3>
+                    <p>Electric force between charged particles follows an inverse-square law. This principle guides how qubits interact via photon-mediated forces.</p>
+                </article>
+                <article>
+                    <h3>Maxwell's Unification</h3>
+                    <p>Electricity and magnetism are aspects of a single electromagnetic field. This unification seeds quantum field theory.</p>
+                </article>
+                <article>
+                    <h3>Photons & Quantum Fields</h3>
+                    <p>Classical electromagnetic waves quantize into photons. Quantum computing leverages this to encode and manipulate information.</p>
+                </article>
+            </div>
+        </section>
+    </div>
+    <script type="module" src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+Always respect the basic project structure:
+KEEP ROOT CLEAN.
+""" 
+.tasks-project-state
+.venv
+curriculum
+curriculum\00-prerequisites
+curriculum\01-introduction
+curriculum\02-quantum-information
+curriculum\03-quantum-gates-circuits
+curriculum\04-quantum-algorithms
+curriculum\05-quantum-hardware
+curriculum\06-error-correction
+curriculum\07-programming
+curriculum\08-advanced-concepts
+curriculum\09-industry-applications
+curriculum\10-community
+curriculum\11-appendices
+curriculum\NAVIGATION.md
+curriculum\README.md
+docs
+notebooks
+webapps
+webpage
+AGENTS.md
+INDEX.md
+index.php
+README.md
+"""

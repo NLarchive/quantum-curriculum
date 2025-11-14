@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn about computational complexity: Big-O notation, algorithm analysis, complexity classes, and quantum computing connections.">
+    <title>Computational Complexity - Algorithm Analysis</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../../../favicon.svg">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" onerror="this.onerror=null;var link=document.createElement('link');link.rel='stylesheet';link.href='vendor/font-awesome.min.css';document.head.appendChild(link);">
+    <!-- Use local polyfill to avoid CDN DNS errors in restricted environments -->
+    <script src="vendor/polyfill.min.js"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onerror="this.onerror=null;console.warn('MathJax CDN failed to load.');"></script>
+</head>
+<body>
+    <header class="module-header">
+        <div class="header-content">
+            <h1><i class="fas fa-chart-line"></i> Computational Complexity</h1>
+            <p class="module-description">
+                Master the fundamentals of algorithm analysis, Big-O notation, and complexity theory.
+                Understand how quantum computers achieve computational advantages.
+            </p>
+        </div>
+    </header>
+
+    <nav class="module-navigation">
+        <div class="nav-container">
+            <button id="overview-btn" class="nav-btn active">
+                <i class="fas fa-home"></i>
+                <span>Overview</span>
+            </button>
+            <button id="concepts-btn" class="nav-btn">
+                <i class="fas fa-book"></i>
+                <span>Key Concepts</span>
+            </button>
+            <button id="quantum-btn" class="nav-btn">
+                <i class="fas fa-atom"></i>
+                <span>Quantum Connections</span>
+            </button>
+            <button id="practice-btn" class="nav-btn">
+                <i class="fas fa-flask"></i>
+                <span>Practice</span>
+            </button>
+        </div>
+    </nav>
+
+    <main class="module-content">
+        <div id="content-area" class="content-container">
+            <!-- Content will be dynamically loaded here -->
+        </div>
+    </main>
+
+    <!-- Quiz Overlay Container -->
+    <div id="quiz-container" class="quiz-overlay" style="display: none;">
+        <!-- Quiz content will be dynamically loaded here -->
+    </div>
+
+    <!-- Legacy Quiz Section (hidden by default, for backward compatibility) -->
+    <section id="legacy-quiz" style="display: none;">
+        <h2>Legacy Quiz</h2>
+        <div class="question">
+            <p>1. Which of the following is an example of a polynomial time problem?</p>
+            <label><input type="radio" name="q1" value="sorting"> Sorting</label><br>
+            <label><input type="radio" name="q1" value="traveling-salesman"> Traveling Salesman</label><br>
+            <label><input type="radio" name="q1" value="factoring"> Factoring large numbers</label><br>
+        </div>
+        <div class="question">
+            <p>2. What does NP stand for?</p>
+            <label><input type="radio" name="q2" value="non-polynomial"> Non-Polynomial</label><br>
+            <label><input type="radio" name="q2" value="nondeterministic-polynomial"> Nondeterministic Polynomial</label><br>
+            <label><input type="radio" name="q2" value="new-problem"> New Problem</label><br>
+        </div>
+        <div class="question">
+            <p>3. What is the space complexity class for problems solvable with O(log n) space?</p>
+            <label><input type="radio" name="q3" value="P"> P</label><br>
+            <label><input type="radio" name="q3" value="L"> L</label><br>
+            <label><input type="radio" name="q3" value="PSPACE"> PSPACE</label><br>
+        </div>
+        <button id="submit">Submit</button>
+        <div id="result"></div>
+    </section>
+
+    <footer class="module-footer">
+        <div class="footer-content">
+            <p>
+                <i class="fas fa-graduation-cap"></i>
+                Part of the Quantum Computing Curriculum |
+                Prerequisites: Basic Programming
+            </p>
+            <div class="footer-links">
+                <a href="../../../NAVIGATION.md" class="footer-link">
+                    <i class="fas fa-map"></i> Curriculum Navigation
+                </a>
+                <a href="../../README.md" class="footer-link">
+                    <i class="fas fa-book"></i> Prerequisites Overview
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="main.js"></script>
+</body>
+</html>

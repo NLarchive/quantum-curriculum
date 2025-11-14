@@ -1,0 +1,90 @@
+/* Complex Numbers Interactive Exercise - Styles */
+
+/* Reuse styles from Linear Algebra */
+@import url('../01-linear-algebra/styles.css');
+
+/* Complex-specific styles */
+.conversion-container {
+    display: flex;
+    gap: 30px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+}
+
+.form-section {
+    flex: 1;
+    min-width: 250px;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    border: 2px solid #e0e0e0;
+}
+
+.form-section h4 {
+    margin-bottom: 15px;
+    color: #667eea;
+}
+
+.complex-input-group {
+    margin: 15px 0;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 6px;
+}
+
+.complex-input-group h4 {
+    margin-bottom: 10px;
+    color: #333;
+    font-size: 0.95em;
+}
+
+.complex-input-group input[type="text"] {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #e0e0e0;
+    border-radius: 4px;
+    font-size: 1em;
+    font-family: 'Courier New', monospace;
+}
+
+.info-box {
+    background: #f0f9ff;
+    padding: 20px;
+    border-radius: 8px;
+    border-left: 4px solid #0ea5e9;
+    margin: 20px 0;
+}
+
+.info-box h4 {
+    color: #0369a1;
+    margin-bottom: 15px;
+}
+
+.info-box .btn {
+    margin: 5px;
+    font-size: 0.85em;
+}
+
+#theta-display {
+    display: inline-block;
+    margin-left: 15px;
+    font-weight: 600;
+    color: #667eea;
+    font-family: 'Courier New', monospace;
+}
+
+input[type="range"] {
+    width: 100%;
+    margin: 10px 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .conversion-container {
+        flex-direction: column;
+    }
+    
+    .form-section {
+        min-width: 100%;
+    }
+}

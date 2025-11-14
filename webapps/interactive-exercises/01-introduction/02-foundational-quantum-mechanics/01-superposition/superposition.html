@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Interactive exploration of quantum superposition - the fundamental quantum property allowing qubits to exist in multiple states simultaneously">
+    <title>Superposition - Interactive Exercise</title>
+    
+    <!-- External Libraries -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+    
+    <!-- Shared Styles -->
+    <link rel="stylesheet" href="../../shared/styles/common.css">
+    
+    <!-- Exercise-Specific Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header with Progress Bar -->
+        <header class="page-header">
+            <div class="header-top">
+                <h1><i class="fas fa-sitemap"></i> Quantum Superposition</h1>
+                <div class="progress-badge">
+                    <span id="level-badge" class="badge badge-beginner">BEGINNER</span>
+                    <div class="progress-bar-small">
+                        <div id="progress-fill" class="progress-fill" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+            <p class="subtitle">Master the fundamental quantum property where qubits exist in multiple states simultaneously</p>
+            <div class="breadcrumb">
+                <a href="../../../../index.html">Home</a> &raquo; 
+                <a href="../../index.html">Exercises</a> &raquo; 
+                <a href="../index.html">Foundational Quantum Mechanics</a> &raquo; 
+                <span>Superposition</span>
+            </div>
+        </header>
+
+        <!-- Learning Objectives Section -->
+        <section class="objectives-panel">
+            <div class="objectives-header">
+                <h2><i class="fas fa-target"></i> Learning Objectives</h2>
+                <button class="toggle-btn" id="toggle-objectives" aria-label="Toggle objectives">
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+            </div>
+            <div class="objectives-content" id="objectives-content">
+                <ul class="objectives-list">
+                    <li><i class="fas fa-check-circle"></i> Understand superposition as a fundamental quantum property</li>
+                    <li><i class="fas fa-check-circle"></i> Learn how probability amplitudes determine measurement outcomes</li>
+                    <li><i class="fas fa-check-circle"></i> Observe wave function collapse through interactive measurement</li>
+                    <li><i class="fas fa-check-circle"></i> Master Dirac notation for quantum states</li>
+                    <li><i class="fas fa-check-circle"></i> Build intuition for quantum-classical differences</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Game Stats Panel -->
+        <div class="stats-panel">
+            <div class="stat-card">
+                <i class="fas fa-star"></i>
+                <div class="stat-content">
+                    <span class="stat-label">Points</span>
+                    <span class="stat-value" id="player-points">0</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-trophy"></i>
+                <div class="stat-content">
+                    <span class="stat-label">Streak</span>
+                    <span class="stat-value" id="player-streak">0</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-graduation-cap"></i>
+                <div class="stat-content">
+                    <span class="stat-label">Level</span>
+                    <span class="stat-value" id="player-level">1</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-tasks"></i>
+                <div class="stat-content">
+                    <span class="stat-label">Exercises</span>
+                    <span class="stat-value" id="exercises-completed">0/5</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Exercise 1: Probability Control -->
+        <section class="card exercise-card">
+            <div class="card-header exercise-header">
+                <div class="header-content">
+                    <h2><i class="fas fa-sliders-h"></i> Exercise 1: Controlling Superposition Probability</h2>
+                    <p>Master the probability slider and understand superposition!</p>
+                </div>
+                <div class="exercise-controls">
+                    <span class="difficulty-badge beginner">BEGINNER</span>
+                    <span class="reward-badge">+100 pts</span>
+                </div>
+            </div>
+            <div class="card-body">
+                <!-- Instructions -->
+                <div class="instructions-box">
+                    <div class="instruction-header">
+                        <i class="fas fa-book-open"></i>
+                        <h3>How to Play</h3>
+                        <button class="collapse-btn" data-target="exercise1-instructions">
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                    </div>
+                    <div id="exercise1-instructions" class="instructions-content">
+                        <ol class="instruction-steps">
+                            <li><strong>Adjust the slider</strong> to change the probability of measuring |0⟩</li>
+                            <li><strong>Watch the visualization</strong> update in real-time as probabilities change</li>
+                            <li><strong>Click "Measure State"</strong> to observe wave function collapse</li>
+                            <li><strong>Repeat 5 times</strong> with the same probability and observe the pattern</li>
+                            <li><strong>Complete the challenge:</strong> Can you predict what state you'll measure?</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="scientific-explanation">
+                    <h4><i class="fas fa-flask"></i> The Science</h4>
+                    <p>A single qubit in superposition is represented as:
+                    $$|\psi\rangle = \sqrt{p_0}|0\rangle + \sqrt{p_1}|1\rangle$$
+                    where $p_0 + p_1 = 1$. The probabilities determine measurement outcomes—adjust the slider to control them!</p>
+                </div>
+
+                <div class="interactive-section">
+                    <h3>Probability Adjustment</h3>
+                    
+                    <div class="probability-controls">
+                        <div class="probability-slider-container">
+                            <label for="probability-slider">P(|0⟩) Probability:</label>
+                            <input type="range" id="probability-slider" min="0" max="100" value="50" aria-label="Adjust probability of measuring 0">
+                            <span class="slider-hint" id="slider-hint">Slide left/right</span>
+                        </div>
+
+                        <div class="probability-display">
+                            <div class="prob-item">
+                                <span class="prob-label">P(|0⟩) = </span>
+                                <span class="prob-value" id="prob-0-value">50%</span>
+                            </div>
+                            <div class="prob-item">
+                                <span class="prob-label">P(|1⟩) = </span>
+                                <span class="prob-value" id="prob-1-value">50%</span>
+                            </div>
+                        </div>
+
+                        <div class="probability-bar" id="probability-bars">
+                            <div class="probability-segment prob-0" style="width: 50%;"></div>
+                            <div class="probability-segment prob-1" style="width: 50%;"></div>
+                        </div>
+                    </div>
+
+                    <div id="probability-feedback" class="feedback-box" role="alert" aria-live="polite"></div>
+                </div>
+
+                <div class="interactive-section">
+                    <h3>State Visualization</h3>
+                    <p class="help-text"><i class="fas fa-info-circle"></i> The qubit exists in superposition—both states simultaneously until measured!</p>
+                    
+                    <div class="superposition-visualizer">
+                        <div class="state-box">
+                            <div class="state-circle state-0" id="state-circle-0">
+                                <span style="opacity: 0.6;" id="state-0-prob">50%</span>
+                            </div>
+                            <p class="state-label">|0⟩</p>
+                        </div>
+                        <div class="state-box">
+                            <div class="state-circle state-both" id="state-circle-both">
+                                <span>|0⟩ + |1⟩</span>
+                            </div>
+                            <p class="state-label">Superposition</p>
+                        </div>
+                        <div class="state-box">
+                            <div class="state-circle state-1" id="state-circle-1">
+                                <span style="opacity: 0.6;" id="state-1-prob">50%</span>
+                            </div>
+                            <p class="state-label">|1⟩</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="interactive-section">
+                    <h3>Dirac Notation</h3>
+                    <div class="display-box notation-box">
+                        <code id="dirac-notation">|ψ⟩ = 0.707|0⟩ + 0.707|1⟩</code>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn btn-primary" id="measure-btn">
+                        <i class="fas fa-search"></i> Measure State
+                    </button>
+                    <button class="btn btn-secondary" id="reset-state-btn">
+                        <i class="fas fa-redo"></i> Reset
+                    </button>
+                </div>
+                <div id="measurement-feedback" class="feedback-box" role="alert" aria-live="polite"></div>
+
+                <!-- Exercise Insights -->
+                <div class="insights-box">
+                    <h4><i class="fas fa-lightbulb"></i> Key Insights</h4>
+                    <ul>
+                        <li><strong>Superposition:</strong> A qubit can be |0⟩, |1⟩, or BOTH simultaneously</li>
+                        <li><strong>Probability:</strong> Adjusting the slider controls measurement probabilities</li>
+                        <li><strong>Collapse:</strong> Measurement forces a definite outcome—never "both"</li>
+                        <li><strong>Quantum Randomness:</strong> Same state, different measurements—this is quantum!</li>
+                    </ul>
+                </div>
+
+                <!-- Challenge -->
+                <div class="challenge-box">
+                    <h4><i class="fas fa-star"></i> Challenge</h4>
+                    <p>Set the probability to 75% for |0⟩ and make 10 measurements. How many times do you measure |0⟩? (Statistically, expect ~7-8 out of 10)</p>
+                    <div id="challenge-tracker" style="margin-top: 10px; display:none;">
+                        <progress id="challenge-progress" max="10" value="0"></progress>
+                        <p id="challenge-text">Measurements: 0/10</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Exercise 2: Wave Function Collapse -->
+        <section class="card exercise-card">
+            <div class="card-header exercise-header">
+                <div class="header-content">
+                    <h2><i class="fas fa-bolt"></i> Exercise 2: Wave Function Collapse</h2>
+                    <p>Observe how measurement collapses superposition into definite states</p>
+                </div>
+                <div class="exercise-controls">
+                    <span class="difficulty-badge intermediate">INTERMEDIATE</span>
+                    <span class="reward-badge">+150 pts</span>
+                </div>
+            </div>
+            <div class="card-body">
+                <!-- Instructions -->
+                <div class="instructions-box">
+                    <div class="instruction-header">
+                        <i class="fas fa-book-open"></i>
+                        <h3>How to Play</h3>
+                        <button class="collapse-btn" data-target="exercise2-instructions">
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                    </div>
+                    <div id="exercise2-instructions" class="instructions-content">
+                        <ol class="instruction-steps">
+                            <li><strong>Click "First Measurement"</strong> to collapse the |+⟩ state</li>
+                            <li><strong>Observe the result</strong>—it will be either |0⟩ or |1⟩ (random!)</li>
+                            <li><strong>Click "Second Measurement"</strong> and notice you get the SAME result</li>
+                            <li><strong>Reset and repeat</strong> at least 5 times to see the randomness pattern</li>
+                            <li><strong>Complete:</strong> The state IS CHANGED by measurement—quantum mechanics in action!</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="scientific-explanation">
+                    <h4><i class="fas fa-flask"></i> The Science</h4>
+                    <p>When we measure a qubit in superposition, the quantum state "collapses" to one of the basis states. The outcome is random with probabilities set by the superposition coefficients. After measurement, subsequent measurements yield the SAME result (in the same basis).</p>
+                </div>
+
+                <div class="interactive-section">
+                    <h3>Measurement Collapse Demonstration</h3>
+                    <p class="help-text"><i class="fas fa-info-circle"></i> The |+⟩ state has equal 50% probability of collapsing to |0⟩ or |1⟩. Measure multiple times and observe the pattern!</p>
+                    
+                    <div class="measurement-demo">
+                        <div class="state-display">
+                            <span class="state-label-large">Initial State:</span>
+                            <span class="state-value-large">|+⟩ = (|0⟩ + |1⟩)/√2</span>
+                        </div>
+
+                        <div id="measurement-result" class="measurement-result empty">
+                            <i class="fas fa-hourglass-start"></i> Ready to measure
+                        </div>
+                        
+                        <div class="button-group">
+                            <button class="btn btn-success" id="first-measure-btn">
+                                <i class="fas fa-search"></i> First Measurement
+                            </button>
+                            <button class="btn btn-success" id="second-measure-btn" disabled>
+                                <i class="fas fa-search"></i> Second Measurement
+                            </button>
+                            <button class="btn btn-secondary" id="reset-measure-btn">
+                                <i class="fas fa-redo"></i> Reset
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="measure-feedback" class="feedback-box" role="alert" aria-live="polite"></div>
+                </div>
+
+                <div class="interactive-section">
+                    <h3>Measurement History</h3>
+                    <div id="history" class="measurement-history" style="display: none;">
+                        <h4>Results Summary</h4>
+                        <div class="history-stats">
+                            <div class="stat-item">
+                                <span class="stat-label">Total Measurements:</span>
+                                <span class="stat-number" id="total-measurements">0</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">|0⟩ Outcomes:</span>
+                                <span class="stat-number" id="outcome-0">0</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">|1⟩ Outcomes:</span>
+                                <span class="stat-number" id="outcome-1">0</span>
+                            </div>
+                        </div>
+                        <ul id="history-list" class="history-list"></ul>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn btn-info" id="explain-collapse-btn">
+                        <i class="fas fa-lightbulb"></i> Explain Collapse
+                    </button>
+                </div>
+                <div id="collapse-explanation" class="feedback-box" role="alert" aria-live="polite"></div>
+
+                <!-- Exercise Insights -->
+                <div class="insights-box">
+                    <h4><i class="fas fa-lightbulb"></i> Key Insights</h4>
+                    <ul>
+                        <li><strong>Wave Function Collapse:</strong> Measurement forces superposition into ONE definite state</li>
+                        <li><strong>Random Outcomes:</strong> Which state you measure is unpredictable—quantum randomness!</li>
+                        <li><strong>State Change:</strong> Measurement CHANGES the quantum state permanently</li>
+                        <li><strong>Determinism Post-Measurement:</strong> Measuring the same basis again gives the SAME result</li>
+                        <li><strong>One-Time Cost:</strong> You can only measure once without destroying superposition</li>
+                    </ul>
+                </div>
+
+                <!-- Challenge -->
+                <div class="challenge-box">
+                    <h4><i class="fas fa-star"></i> Challenge: Statistical Verification</h4>
+                    <p>Perform 20 complete measurement cycles (reset between each). Do you get approximately 50% |0⟩ and 50% |1⟩? This demonstrates the law of large numbers!</p>
+                    <div id="challenge-tracker-2" style="margin-top: 10px; display:none;">
+                        <progress id="challenge-progress-2" max="20" value="0"></progress>
+                        <p id="challenge-text-2">Cycles: 0/20</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Exercise 3: Custom State Creation -->
+        <section class="card exercise-card">
+            <div class="card-header exercise-header">
+                <div class="header-content">
+                    <h2><i class="fas fa-pencil-alt"></i> Exercise 3: Creating Custom Superposition States</h2>
+                    <p>Construct your own superposition by specifying amplitudes</p>
+                </div>
+                <div class="exercise-controls">
+                    <span class="difficulty-badge advanced">ADVANCED</span>
+                    <span class="reward-badge">+200 pts</span>
+                </div>
+            </div>
+            <div class="card-body">
+                <!-- Instructions -->
+                <div class="instructions-box">
+                    <div class="instruction-header">
+                        <i class="fas fa-book-open"></i>
+                        <h3>How to Play</h3>
+                        <button class="collapse-btn" data-target="exercise3-instructions">
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                    </div>
+                    <div id="exercise3-instructions" class="instructions-content">
+                        <ol class="instruction-steps">
+                            <li><strong>Enter amplitudes</strong> for |0⟩ and |1⟩ (real or complex numbers)</li>
+                            <li><strong>System auto-normalizes</strong> to ensure probabilities sum to 1</li>
+                            <li><strong>View the state</strong> in multiple representations (ket, vector, probabilities)</li>
+                            <li><strong>Predict outcomes</strong> before measuring based on probabilities</li>
+                            <li><strong>Verify your prediction</strong> with 10+ measurements</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="scientific-explanation">
+                    <h4><i class="fas fa-flask"></i> The Science</h4>
+                    <p>A general single-qubit state is:
+                    $$|\psi\rangle = \alpha|0\rangle + \beta|1\rangle$$
+                    where $|\alpha|^2 + |\beta|^2 = 1$ (normalization condition). You can use real numbers (0.5, -0.707) or complex (1+0.5i)!</p>
+                </div>
+
+                <div class="interactive-section">
+                    <h3>State Amplitude Input</h3>
+                    <p class="help-text"><i class="fas fa-info-circle"></i> Enter real or complex amplitudes. The system will normalize them automatically.</p>
+                    
+                    <div class="amplitude-inputs">
+                        <div class="amplitude-group">
+                            <label for="alpha-input">Amplitude for |0⟩ (α):</label>
+                            <input type="text" id="alpha-input" placeholder="0.707" aria-label="Amplitude for |0⟩">
+                            <small>Examples: 0.707, 1, 0.5+0.5i</small>
+                        </div>
+                        <div class="amplitude-group">
+                            <label for="beta-input">Amplitude for |1⟩ (β):</label>
+                            <input type="text" id="beta-input" placeholder="0.707" aria-label="Amplitude for |1⟩">
+                            <small>Examples: 0.707, 0, 0.5-0.5i</small>
+                        </div>
+                    </div>
+
+                    <!-- Quick State Buttons -->
+                    <div class="quick-states">
+                        <p><strong>Quick States:</strong></p>
+                        <button class="btn btn-small btn-outline" data-state="zero">|0⟩</button>
+                        <button class="btn btn-small btn-outline" data-state="one">|1⟩</button>
+                        <button class="btn btn-small btn-outline" data-state="plus">|+⟩</button>
+                        <button class="btn btn-small btn-outline" data-state="minus">|-⟩</button>
+                        <button class="btn btn-small btn-outline" data-state="plusi">|+i⟩</button>
+                        <button class="btn btn-small btn-outline" data-state="minusi">|-i⟩</button>
+                    </div>
+
+                    <div class="button-group">
+                        <button class="btn btn-primary" id="create-state-btn">
+                            <i class="fas fa-check"></i> Create State
+                        </button>
+                        <button class="btn btn-secondary" id="normalize-btn">
+                            <i class="fas fa-balance-scale"></i> Auto-Normalize
+                        </button>
+                    </div>
+
+                    <div id="state-creation-feedback" class="feedback-box" role="alert" aria-live="polite"></div>
+                </div>
+
+                <div class="interactive-section">
+                    <h3>Created State Information</h3>
+                    <div class="rep-card" id="custom-state-info" style="display: none;">
+                        <div class="display-box">
+                            <p><strong>Ket Notation:</strong></p>
+                            <code id="custom-ket-display"></code>
+                        </div>
+                        <div class="display-box">
+                            <p><strong>Probabilities:</strong></p>
+                            <div id="custom-prob-display"></div>
+                        </div>
+                        <div class="display-box">
+                            <p><strong>Vector Form:</strong></p>
+                            <code id="custom-vector-display"></code>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Measurement Series -->
+                <div class="interactive-section" id="measurement-series" style="display: none;">
+                    <h3>Measure Your Custom State</h3>
+                    <p class="help-text"><i class="fas fa-info-circle"></i> Perform multiple measurements to verify the probabilities match your prediction!</p>
+                    
+                    <div class="button-group">
+                        <button class="btn btn-success" id="measure-custom-btn">
+                            <i class="fas fa-search"></i> Measure Once
+                        </button>
+                        <button class="btn btn-success" id="measure-custom-10x-btn">
+                            <i class="fas fa-search"></i> Measure 10x
+                        </button>
+                        <button class="btn btn-secondary" id="reset-custom-btn">
+                            <i class="fas fa-redo"></i> Reset
+                        </button>
+                    </div>
+
+                    <div id="custom-measurement-feedback" class="feedback-box" role="alert" aria-live="polite"></div>
+
+                    <div id="custom-results" style="display: none; margin-top: 20px;">
+                        <h4>Measurement Results</h4>
+                        <div class="measurement-stats">
+                            <div class="stat-item">
+                                <span class="stat-label">Total Measurements:</span>
+                                <span class="stat-number" id="custom-total">0</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">|0⟩ Outcomes:</span>
+                                <span class="stat-number" id="custom-outcome-0">0</span>
+                                <span class="stat-percentage" id="custom-percent-0">0%</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">|1⟩ Outcomes:</span>
+                                <span class="stat-number" id="custom-outcome-1">0</span>
+                                <span class="stat-percentage" id="custom-percent-1">0%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Exercise Insights -->
+                <div class="insights-box">
+                    <h4><i class="fas fa-lightbulb"></i> Key Insights</h4>
+                    <ul>
+                        <li><strong>Complex Amplitudes:</strong> Amplitudes can be complex (real + imaginary parts)</li>
+                        <li><strong>Normalization:</strong> Probabilities must sum to 1—that's why |α|² + |β|² = 1</li>
+                        <li><strong>Phase Matters:</strong> The phase (argument) of amplitudes can lead to interference</li>
+                        <li><strong>Prediction:</strong> You can predict measurement statistics—this is quantum mechanics!</li>
+                        <li><strong>Any State:</strong> You can construct ANY valid quantum state this way</li>
+                    </ul>
+                </div>
+
+                <!-- Challenge -->
+                <div class="challenge-box">
+                    <h4><i class="fas fa-star"></i> Challenge: Design Your Own</h4>
+                    <p>Can you create a state with exactly 1/3 probability for |0⟩ and 2/3 for |1⟩? Try entering sqrt(1/3) and sqrt(2/3) in the amplitude fields and verify with 30 measurements!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Summary and Quiz -->
+        <section class="card summary-card final-card">
+            <div class="card-header">
+                <h2><i class="fas fa-graduation-cap"></i> Summary & Mastery Check</h2>
+            </div>
+            <div class="card-body">
+                <h3>Key Takeaways</h3>
+                <ul class="takeaway-list">
+                    <li><i class="fas fa-star"></i> <strong>Superposition:</strong> A qubit can exist in a linear combination of basis states until measured</li>
+                    <li><i class="fas fa-star"></i> <strong>Probability Amplitudes:</strong> Complex numbers whose squared magnitudes give measurement probabilities</li>
+                    <li><i class="fas fa-star"></i> <strong>Wave Function Collapse:</strong> Measurement forces the superposition into a definite state</li>
+                    <li><i class="fas fa-star"></i> <strong>Normalization:</strong> The sum of all probability amplitudes squared must equal 1</li>
+                    <li><i class="fas fa-star"></i> <strong>Quantum Randomness:</strong> Measurement outcomes are genuinely unpredictable—this is NOT classical randomness</li>
+                    <li><i class="fas fa-star"></i> <strong>State Change:</strong> Measurement permanently changes the quantum state</li>
+                </ul>
+
+                <div class="completion-summary">
+                    <h3 id="completion-title">Exercise Summary</h3>
+                    <div id="completion-stats" class="completion-stats">
+                        <div class="completion-item">
+                            <span class="label">Exercises Completed:</span>
+                            <span class="value" id="final-exercises">0/5</span>
+                        </div>
+                        <div class="completion-item">
+                            <span class="label">Total Points Earned:</span>
+                            <span class="value" id="final-points">0</span>
+                        </div>
+                        <div class="completion-item">
+                            <span class="label">Mastery Level:</span>
+                            <span class="value" id="final-level">Beginner</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn btn-primary btn-large" id="superposition-quiz-btn">
+                        <i class="fas fa-question-circle"></i> Take Mastery Quiz
+                    </button>
+                    <button class="btn btn-secondary" onclick="window.history.back()">
+                        <i class="fas fa-arrow-left"></i> Back to Exercises
+                    </button>
+                </div>
+
+                <!-- Achievement Badge -->
+                <div id="achievement-panel" style="display: none; margin-top: 30px; text-align: center;">
+                    <div class="achievement-badge">
+                        <i class="fas fa-award"></i>
+                        <h3 id="achievement-title">Achievement Unlocked!</h3>
+                        <p id="achievement-description"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Shared Scripts -->
+    <script src="../../shared/js/quantum-state.js"></script>
+    <script src="../../shared/js/visualization-utils.js"></script>
+    <script src="../../shared/js/animation-controller.js"></script>
+    <script src="../../shared/js/quiz-interaction.js"></script>
+
+    <!-- Exercise Scripts -->
+    <script src="superposition-controller.js"></script>
+    <script src="main.js"></script>
+
+    <!-- Math Rendering -->
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            renderMathInElement(document.body, {
+                delimiters: [
+                    {left: "$$", right: "$$", display: true},
+                    {left: "$", right: "$", display: false}
+                ]
+            });
+        });
+    </script>
+</body>
+</html>

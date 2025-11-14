@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore complexity classes: P, NP, BQP, and quantum complexity theory. Understand computational difficulty and quantum advantages.">
+    <title>Complexity Classes - P, NP, BQP</title>
+    <link rel="icon" type="image/svg+xml" href="../../../../../favicon.svg">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" onerror="this.onerror=null;var link=document.createElement('link');link.rel='stylesheet';link.href='vendor/font-awesome.min.css';document.head.appendChild(link);">
+    <!-- Load local polyfill (avoid CDN network errors in restricted environments).
+         Replace `vendor/polyfill.min.js` with a full polyfill bundle if needed. -->
+    <script src="vendor/polyfill.min.js"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+    <header class="module-header">
+        <div class="header-content">
+            <h1><i class="fas fa-layer-group"></i> Complexity Classes</h1>
+            <p class="module-description">
+                Master the fundamental complexity classes that define computational boundaries.
+                Discover how quantum computing changes what we consider possible.
+            </p>
+        </div>
+    </header>
+
+    <nav class="module-navigation">
+        <div class="nav-container">
+            <button id="overview-btn" class="nav-btn active">
+                <i class="fas fa-home"></i>
+                <span>Overview</span>
+            </button>
+            <button id="classes-btn" class="nav-btn">
+                <i class="fas fa-layer-group"></i>
+                <span>Classes</span>
+            </button>
+            <button id="relationships-btn" class="nav-btn">
+                <i class="fas fa-project-diagram"></i>
+                <span>Relationships</span>
+            </button>
+            <button id="quantum-btn" class="nav-btn">
+                <i class="fas fa-atom"></i>
+                <span>Quantum</span>
+            </button>
+            <button id="practice-btn" class="nav-btn">
+                <i class="fas fa-flask"></i>
+                <span>Practice</span>
+            </button>
+        </div>
+    </nav>
+
+    <main class="module-content">
+        <div id="content-area" class="content-container">
+            <!-- Content will be dynamically loaded here -->
+        </div>
+    </main>
+
+    <!-- Quiz Overlay Container -->
+    <div id="quiz-container" class="quiz-overlay" style="display: none;">
+        <!-- Quiz content will be dynamically loaded here -->
+    </div>
+
+    <!-- Legacy Quiz Section (hidden by default, for backward compatibility) -->
+    <section id="legacy-quiz" style="display: none;">
+        <h2>Legacy Quiz</h2>
+        <div class="question">
+            <p>1. Which complexity class contains problems that can be verified in polynomial time?</p>
+            <label><input type="radio" name="q1" value="P"> P</label><br>
+            <label><input type="radio" name="q1" value="NP"> NP</label><br>
+            <label><input type="radio" name="q1" value="EXP"> EXP</label><br>
+        </div>
+        <div class="question">
+            <p>2. What does BQP stand for?</p>
+            <label><input type="radio" name="q2" value="Bounded Quantum Polynomial"> Bounded Quantum Polynomial</label><br>
+            <label><input type="radio" name="q2" value="Bounded-error Quantum Polynomial"> Bounded-error Quantum Polynomial</label><br>
+            <label><input type="radio" name="q2" value="Basic Quantum Problem"> Basic Quantum Problem</label><br>
+        </div>
+        <div class="question">
+            <p>3. Which is a quantum complexity class?</p>
+            <label><input type="radio" name="q3" value="BPP"> BPP</label><br>
+            <label><input type="radio" name="q3" value="QMA"> QMA</label><br>
+            <label><input type="radio" name="q3" value="coNP"> coNP</label><br>
+        </div>
+        <button id="submit">Submit</button>
+        <div id="result"></div>
+    </section>
+
+    <footer class="module-footer">
+        <div class="footer-content">
+            <p>
+                <i class="fas fa-graduation-cap"></i>
+                Part of the Quantum Computing Curriculum |
+                Prerequisites: Computational Complexity
+            </p>
+            <div class="footer-links">
+                <a href="../../../NAVIGATION.md" class="footer-link">
+                    <i class="fas fa-map"></i> Curriculum Navigation
+                </a>
+                <a href="../01-computational-complexity/computational-complexity.html" class="footer-link">
+                    <i class="fas fa-arrow-left"></i> Previous: Computational Complexity
+                </a>
+                <a href="../03-algorithm-paradigms/algorithm-paradigms.html" class="footer-link">
+                    <i class="fas fa-arrow-right"></i> Next: Algorithm Paradigms
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="main.js"></script>
+</body>
+</html>

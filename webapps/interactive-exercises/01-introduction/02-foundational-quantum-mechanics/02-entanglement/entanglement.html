@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Interactive exploration of quantum entanglement - correlations between quantum systems that have no classical counterpart">
+    <title>Entanglement - Interactive Exercise</title>
+    
+    <!-- External Libraries -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+    
+    <!-- Shared Styles -->
+    <link rel="stylesheet" href="../../shared/styles/common.css">
+    
+    <!-- Exercise-Specific Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="page-header">
+            <h1><i class="fas fa-link"></i> Quantum Entanglement</h1>
+            <p class="subtitle">Exploring correlated quantum states with no classical analogue</p>
+            <div class="breadcrumb">
+                <a href="../../../../index.html">Home</a> &raquo; 
+                <a href="../../index.html">Exercises</a> &raquo; 
+                <a href="../index.html">Foundational Quantum Mechanics</a> &raquo; 
+                <span>Entanglement</span>
+            </div>
+        </header>
+
+        <!-- Exercise 1: Creating Entangled Pairs -->
+        <section class="card">
+            <div class="card-header">
+                <h2><i class="fas fa-heart"></i> Exercise 1: Bell States and Entanglement</h2>
+                <p>Create and visualize entangled two-qubit states (Bell states)</p>
+            </div>
+            <div class="card-body">
+                <p class="description">
+                    Bell states are maximally entangled two-qubit states. The most famous is the singlet state:
+                    $$|\Phi^+\rangle = \frac{1}{\sqrt{2}}(|00\rangle + |11\rangle)$$
+                    When we measure one qubit, the other's outcome is instantly correlated!
+                </p>
+
+                <div class="interactive-section">
+                    <h3>Bell State Selection</h3>
+                    <div class="bell-state-selector">
+                        <label for="bell-state-select">Choose Bell State:</label>
+                        <select id="bell-state-select" aria-label="Select Bell state">
+                            <option value="phi-plus">Φ⁺ = (|00⟩ + |11⟩)/√2</option>
+                            <option value="phi-minus">Φ⁻ = (|00⟩ - |11⟩)/√2</option>
+                            <option value="psi-plus">Ψ⁺ = (|01⟩ + |10⟩)/√2</option>
+                            <option value="psi-minus">Ψ⁻ = (|01⟩ - |10⟩)/√2</option>
+                        </select>
+                    </div>
+
+                    <div id="bell-state-info" class="bell-state-info"></div>
+
+                    <div class="button-group">
+                        <button class="btn btn-success" id="create-entanglement-btn">
+                            <i class="fas fa-bolt"></i> Create Entangled Pair
+                        </button>
+                        <button class="btn btn-warning" id="separate-qubits-btn">
+                            <i class="fas fa-cut"></i> Separate Qubits
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Exercise 2: Measuring Entangled Systems -->
+        <section class="card">
+            <div class="card-header">
+                <h2><i class="fas fa-search"></i> Exercise 2: Measurement Correlations</h2>
+                <p>Measure entangled qubits and observe perfect correlations</p>
+            </div>
+            <div class="card-body">
+                <p class="description">
+                    When measuring entangled qubits, the outcomes are perfectly correlated. Measuring one qubit 
+                    instantly determines (or constrains) the state of the other, no matter the distance between them!
+                </p>
+
+                <div class="interactive-section">
+                    <h3>Entanglement Visualization</h3>
+                    <div class="entanglement-visualization">
+                        <div class="entangled-pair">
+                            <div class="qubit-box">
+                                <div class="qubit-label">Qubit A</div>
+                                <div class="qubit-state" id="qubit-a-state">
+                                    <span>|0⟩</span>
+                                </div>
+                            </div>
+                            <div class="connection-line" id="entanglement-connection">
+                                <span class="connection-label">Entangled</span>
+                            </div>
+                            <div class="qubit-box">
+                                <div class="qubit-label">Qubit B</div>
+                                <div class="qubit-state" id="qubit-b-state">
+                                    <span>|0⟩</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="interactive-section">
+                    <h3>Measurement Controls</h3>
+                    <div class="measurement-controls">
+                        <button class="btn btn-success" id="measure-qubit-a-btn">
+                            <i class="fas fa-search"></i> Measure Qubit A
+                        </button>
+                        <button class="btn btn-success" id="measure-qubit-b-btn">
+                            <i class="fas fa-search"></i> Measure Qubit B
+                        </button>
+                        <button class="btn btn-secondary" id="reset-measurement-btn">
+                            <i class="fas fa-redo"></i> Reset Measurements
+                        </button>
+                    </div>
+                </div>
+
+                <div class="interactive-section">
+                    <h3>Measurement Results</h3>
+                    <div class="measurement-results">
+                        <div class="result-card" id="result-a-card" style="display: none;">
+                            <h4>Qubit A</h4>
+                            <div class="outcome" id="outcome-a"></div>
+                        </div>
+                        <div class="result-card" id="result-b-card" style="display: none;">
+                            <h4>Qubit B</h4>
+                            <div class="outcome" id="outcome-b"></div>
+                        </div>
+                    </div>
+
+                    <div class="measurement-stats">
+                        <p>Total Measurements: <span id="measurements-count">0</span></p>
+                        <p>Correlation Rate: <span id="correlation-percent">0</span>%</p>
+                    </div>
+                </div>
+
+                <div id="measurement-feedback" class="feedback-box" role="alert" aria-live="polite"></div>
+            </div>
+        </section>
+
+        <!-- Exercise 3: Bell Test Experiment -->
+        <section class="card">
+            <div class="card-header">
+                <h2><i class="fas fa-flask"></i> Exercise 3: Simulating Bell Tests</h2>
+                <p>Run experiments to verify entanglement and test Bell inequalities</p>
+            </div>
+            <div class="card-body">
+                <p class="description">
+                    Bell tests statistically demonstrate that entanglement cannot be explained by hidden classical variables.
+                    This experiment measures entangled pairs in different bases and analyzes the correlations.
+                </p>
+
+                <div class="interactive-section">
+                    <h3>Experiment Controls</h3>
+                    <div class="experiment-controls">
+                        <label for="shots-input">Number of Measurements:</label>
+                        <input type="number" id="shots-input" min="10" max="10000" value="1000" 
+                               aria-label="Number of measurements to perform">
+                        
+                        <button class="btn btn-primary" id="run-bell-test-btn">
+                            <i class="fas fa-play"></i> Run Experiment
+                        </button>
+                        <button class="btn btn-secondary" id="abort-experiment-btn" style="display: none;">
+                            <i class="fas fa-stop"></i> Stop
+                        </button>
+                    </div>
+                </div>
+
+                <div class="interactive-section">
+                    <h3>Experiment Progress</h3>
+                    <div class="experiment-progress" id="experiment-progress" style="display: none;">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+                        </div>
+                        <p id="progress-text">0%</p>
+                    </div>
+                </div>
+
+                <div class="interactive-section">
+                    <h3>Results</h3>
+                    <div id="bell-test-results" class="statistics-display" style="display: none;"></div>
+                    <div id="experiment-feedback" class="feedback-box" role="alert" aria-live="polite"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Summary and Key Concepts -->
+        <section class="card summary-card">
+            <div class="card-header">
+                <h2><i class="fas fa-graduation-cap"></i> Key Takeaways</h2>
+            </div>
+            <div class="card-body">
+                <ul>
+                    <li><strong>Entanglement:</strong> A quantum correlation where two systems cannot be described independently</li>
+                    <li><strong>Bell States:</strong> Four maximally entangled states forming a complete basis for two qubits</li>
+                    <li><strong>Perfect Correlations:</strong> Measurements on entangled qubits show perfect correlations</li>
+                    <li><strong>No Local Hidden Variables:</strong> Bell tests prove entanglement cannot be explained classically</li>
+                    <li><strong>Quantum Non-locality:</strong> Information about entangled states is globally, not locally, determined</li>
+                    <li><strong>Applications:</strong> Quantum teleportation, quantum key distribution, quantum computing algorithms</li>
+                </ul>
+
+                <div class="button-group">
+                    <button class="btn btn-primary" id="entanglement-quiz-btn">
+                        <i class="fas fa-question-circle"></i> Take Quiz
+                    </button>
+                    <button class="btn btn-secondary" onclick="window.history.back()">
+                        <i class="fas fa-arrow-left"></i> Back
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Shared Scripts -->
+    <script src="../../shared/js/quantum-state.js"></script>
+    <script src="../../shared/js/visualization-utils.js"></script>
+    <script src="../../shared/js/animation-controller.js"></script>
+    <script src="../../shared/js/quiz-interaction.js"></script>
+
+    <!-- Exercise Scripts -->
+    <script src="entanglement-controller.js"></script>
+    <script src="main.js"></script>
+
+    <!-- Math Rendering -->
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            renderMathInElement(document.body, {
+                delimiters: [
+                    {left: "$$", right: "$$", display: true},
+                    {left: "$", right: "$", display: false}
+                ]
+            });
+        });
+    </script>
+</body>
+</html>

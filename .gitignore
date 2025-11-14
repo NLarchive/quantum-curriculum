@@ -1,0 +1,7 @@
+.venv
+.tasks-project-state
+docs
+index
+notebooks
+webpage
+.tools

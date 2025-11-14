@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Advanced quantum measurement topics - observables, eigenvalues, expectation values, and the uncertainty principle">
+    <title>Measurement Revisited - Interactive Exercise</title>
+    
+    <!-- External Libraries -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+    
+    <!-- Shared Styles -->
+    <link rel="stylesheet" href="../../../shared/styles/common.css">
+    
+    <!-- Exercise-Specific Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="page-header">
+            <h1><i class="fas fa-binoculars"></i> Quantum Measurement Revisited</h1>
+            <p class="subtitle">Advanced topics: observables, expectation values, and the uncertainty principle</p>
+            <div class="breadcrumb">
+                <a href="../../../../index.html">Home</a> &raquo; 
+                <a href="../../../index.html">Exercises</a> &raquo; 
+                <a href="../../index.html">Quantum Information</a> &raquo; 
+                <span>Measurement Revisited</span>
+            </div>
+        </header>
+
+        <!-- Exercise 1: Observables and Projectors -->
+        <section class="card">
+            <div class="card-header">
+                <h2><i class="fas fa-cube"></i> Exercise 1: Quantum Observables</h2>
+                <p>Understand observables as Hermitian operators and their eigenvalues as measurement outcomes</p>
+            </div>
+            <div class="card-body">
+                <p class="description">
+                    A quantum observable is represented by a Hermitian operator (self-adjoint matrix).
+                    The eigenvalues are the possible measurement outcomes, and the eigenvectors are the corresponding quantum states.
+                    $$\hat{O}|\psi\rangle = \lambda|\psi\rangle$$
+                </p>
+
+                <div class="interactive-section">
+                    <h3>Choose Observable</h3>
+                    <div class="observable-selector">
+                        <button class="btn observable-btn" id="obs-z-btn">
+                            <div>Pauli-Z</div>
+                            <div>(|0⟩, |1⟩)</div>
+                        </button>
+                        <button class="btn observable-btn" id="obs-x-btn">
+                            <div>Pauli-X</div>
+                            <div>(|+⟩, |-⟩)</div>
+                        </button>
+                        <button class="btn observable-btn" id="obs-y-btn">
+                            <div>Pauli-Y</div>
+                            <div>(|+i⟩, |-i⟩)</div>
+                        </button>
+                    </div>
+
+                    <div id="observable-info"></div>
+                </div>
+
+                <div class="interactive-section">
+                    <h3>Measure in This Observable</h3>
+                    <button class="btn btn-primary" id="measure-observable-btn">
+                        <i class="fas fa-search"></i> Perform Measurement
+                    </button>
+
+                    <div id="measurement-results"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Exercise 2: Expectation Values -->
+        <section class="card">
+            <div class="card-header">
+                <h2><i class="fas fa-calculator"></i> Exercise 2: Expectation Values and Variance</h2>
+                <p>Calculate the average measurement outcome and its variance</p>
+            </div>
+            <div class="card-body">
+                <p class="description">
+                    The expectation value of an observable is the average result from many measurements:
+                    $$\langle O \rangle = \langle \psi | \hat{O} | \psi \rangle = \sum_i \lambda_i P(\lambda_i)$$
+                    The variance measures the spread: $$\text{Var}(O) = \langle O^2 \rangle - \langle O \rangle^2$$
+                </p>
+
+                <div class="interactive-section">
+                    <h3>Observable Selection</h3>
+                    <p class="help-text">Select an observable above, then calculate its statistics.</p>
+
+                    <button class="btn btn-primary" id="calc-expectation-btn">
+                        <i class="fas fa-calculator"></i> Calculate Expectation & Variance
+                    </button>
+                </div>
+
+                <div class="interactive-section">
+                    <div id="expectation-display" class="expectation-display" style="display: none;"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Exercise 3: Uncertainty Principle -->
+        <section class="card">
+            <div class="card-header">
+                <h2><i class="fas fa-wave-square"></i> Exercise 3: The Uncertainty Principle</h2>
+                <p>Explore the fundamental limit on simultaneous precision of different observables</p>
+            </div>
+            <div class="card-body">
+                <p class="description">
+                    For non-commuting observables, there's a fundamental limit on how precisely we can know both values:
+                    $$\Delta A \cdot \Delta B \geq \frac{1}{2}|[\hat{A}, \hat{B}]|$$
+                    For position and momentum: $$\Delta x \cdot \Delta p \geq \frac{\hbar}{2}$$
+                </p>
+
+                <div class="interactive-section">
+                    <h3>Heisenberg Uncertainty Relation</h3>
+                    <p class="help-text">Demonstrate the uncertainty principle for X and Z measurements on a single qubit.</p>
+
+                    <button class="btn btn-primary" id="uncertainty-demo-btn">
+                        <i class="fas fa-flask"></i> Test Uncertainty Principle
+                    </button>
+
+                    <div class="uncertainty-principle" id="uncertainty-result" style="display: none;"></div>
+                </div>
+
+                <div class="interactive-section">
+                    <h3>Measurement Incompatibility</h3>
+                    <p>When two observables don't commute, measuring one affects the outcome of measuring the other:</p>
+                    <ul>
+                        <li><strong>X and Z don't commute:</strong> [X̂, Ẑ] = 2iŶ ≠ 0</li>
+                        <li><strong>Result:</strong> Precise X-measurement disturbs Z, and vice versa</li>
+                        <li><strong>Physical Meaning:</strong> No state exists that is an eigenstate of both X and Z</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Exercise 4: Projective Measurement -->
+        <section class="card">
+            <div class="card-header">
+                <h2><i class="fas fa-project-diagram"></i> Exercise 4: The Projection Postulate</h2>
+                <p>How measurement projects quantum states onto eigenspaces</p>
+            </div>
+            <div class="card-body">
+                <p class="description">
+                    When measuring observable O, the state projects onto the eigenspace corresponding to the measured eigenvalue.
+                    This is the mathematical formulation of wave function collapse:
+                    $$|\psi\rangle_{\text{after}} = \frac{\hat{P}_i |\psi\rangle}{\sqrt{\langle \psi|\hat{P}_i|\psi\rangle}}$$
+                    where $\hat{P}_i$ is the projection operator onto eigenspace of eigenvalue $\lambda_i$.
+                </p>
+
+                <div class="interactive-section">
+                    <h3>Measurement Projections</h3>
+                    <p class="help-text">Observe how each measurement outcome corresponds to projecting onto a specific eigenspace.</p>
+
+                    <div id="projection-info" style="padding: 15px; background: #f0f7ff; border-radius: 4px;">
+                        <p><strong>Eigenvalue:</strong> Select a measurement to see the projection</p>
+                        <p><strong>Projection Operator:</strong> P̂ᵢ = |eᵢ⟩⟨eᵢ|</p>
+                        <p><strong>Post-Measurement State:</strong> |ψ'⟩ = P̂ᵢ|ψ⟩/√⟨ψ|P̂ᵢ|ψ⟩</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Summary and Key Concepts -->
+        <section class="card summary-card">
+            <div class="card-header">
+                <h2><i class="fas fa-graduation-cap"></i> Key Takeaways</h2>
+            </div>
+            <div class="card-body">
+                <ul>
+                    <li><strong>Observable:</strong> Hermitian operator whose eigenvalues are possible measurement outcomes</li>
+                    <li><strong>Expectation Value:</strong> Average outcome from repeated measurements: ⟨O⟩ = ⟨ψ|Ô|ψ⟩</li>
+                    <li><strong>Variance & Uncertainty:</strong> Quantify the spread of measurement outcomes</li>
+                    <li><strong>Uncertainty Principle:</strong> Non-commuting observables have fundamental limits on simultaneous precision</li>
+                    <li><strong>Projection Postulate:</strong> Measurement projects the state onto an eigenspace of the observable</li>
+                    <li><strong>Measurement Incompatibility:</strong> Some pairs of observables cannot be simultaneously known precisely</li>
+                    <li><strong>Commutation Relations:</strong> [Â, B̂] = 0 means observables can be simultaneously diagonalized</li>
+                </ul>
+
+                <div class="btn-group">
+                    <button class="btn btn-primary" id="measurement-revisited-quiz-btn">
+                        <i class="fas fa-question-circle"></i> Take Quiz
+                    </button>
+                    <button class="btn btn-secondary" onclick="window.history.back()">
+                        <i class="fas fa-arrow-left"></i> Back
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Shared Scripts -->
+    <script src="../../../shared/js/quantum-state.js"></script>
+    <script src="../../../shared/js/visualization-utils.js"></script>
+
+    <!-- Exercise Scripts -->
+    <script src="measurement-revisited-controller.js"></script>
+    <script src="main.js"></script>
+
+    <!-- Math Rendering -->
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            renderMathInElement(document.body, {
+                delimiters: [
+                    {left: "$$", right: "$$", display: true},
+                    {left: "$", right: "$", display: false}
+                ]
+            });
+        });
+    </script>
+</body>
+</html>

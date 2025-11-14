@@ -1,0 +1,8 @@
+/* Local Font Awesome fallback - minimal stub
+   Replace with actual Font Awesome CSS if icons are needed.
+   This prevents 404 errors when CDN is unreachable.
+*/
+.fas:before, .far:before, .fab:before, .fa:before {
+    content: "■"; /* fallback square */
+    font-family: monospace;
+}

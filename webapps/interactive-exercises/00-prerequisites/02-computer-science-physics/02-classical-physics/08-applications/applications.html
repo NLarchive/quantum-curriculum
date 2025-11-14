@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Interactive application that teaches how classical physics enables quantum computing control and hardware.">
+    <title>Classical Physics Applications</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="page-header">
+            <div>
+                <p class="eyebrow">Classical Physics • Quantum Applications</p>
+                <h1>Resonances, Fields, and Qubit Control</h1>
+                <p class="lead">Match classical resonance attributes to drive quantum hardware. Learn the how and why while earning points.</p>
+            </div>
+            <div class="header-badge">
+                <span>Current Module</span>
+                <strong>Classical Applications</strong>
+            </div>
+        </header>
+
+        <section class="objectives-panel">
+            <div class="panel-heading">
+                <h2>Learning Objectives</h2>
+                <p>Every target in the game reinforces a classical physics concept used in quantum experiments.</p>
+            </div>
+            <ul class="objective-list">
+                <li><span>➤</span> Identify how LC circuits behave as harmonic oscillators for qubits.</li>
+                <li><span>➤</span> Match magnetic field amplitude to Zeeman splitting energy.</li>
+                <li><span>➤</span> Use resonance tuning to maximize excitation efficiency.</li>
+                <li><span>➤</span> Predict how pulse shape affects coherence and readout signal.</li>
+                <li><span>➤</span> Articulate how classical vibrations map to quantum control pulses.</li>
+            </ul>
+        </section>
+
+        <section class="instructions-panel">
+            <h2>How the Game Works</h2>
+            <ol>
+                <li>Observe the randomly generated target frequency and magnetic amplitude — they represent experiments like superconducting qubits.</li>
+                <li>Adjust the frequency slider and current amplitude knob to match the target as closely as possible.</li>
+                <li>Press <strong>Deploy Pulse</strong>; the system evaluates how your classical pulse would excite the quantum device.</li>
+                <li>Earn points for accuracy, grow streaks, and level up while insights explain the physics.</li>
+                <li>Update the target to practice a new hardware setting and keep the momentum.</li>
+            </ol>
+        </section>
+
+        <section class="game-wrapper">
+            <div class="game-metadata">
+                <div>
+                    <p class="label">Target Resonance</p>
+                    <div class="target-line">Frequency: <strong id="target-frequency">—</strong> GHz</div>
+                    <div class="target-line">Field Amplitude: <strong id="target-amplitude">—</strong> mT</div>
+                    <p class="hint">Matching both values mirrors tuning an LC circuit or Zeeman splitting for ion traps.</p>
+                </div>
+                <div class="insight-card">
+                    <h3>Insight</h3>
+                    <p id="insight-text">Use classical oscillation to load energy into a qubit.</p>
+                </div>
+            </div>
+
+            <div class="game-board">
+                <div class="control-card">
+                    <label for="frequency-slider">Frequency Slider (GHz)</label>
+                    <input type="range" id="frequency-slider" min="4" max="8" step="0.05" value="6">
+                    <div class="slider-value"><span id="frequency-value">6</span> GHz</div>
+                </div>
+                <div class="control-card">
+                    <label for="field-slider">Field Amplitude (mT)</label>
+                    <input type="range" id="field-slider" min="0.5" max="3" step="0.05" value="1.5">
+                    <div class="slider-value"><span id="field-value">1.5</span> mT</div>
+                </div>
+                <div class="control-card knob-card">
+                    <p class="label">Pulse Shape</p>
+                    <div class="knob-row">
+                        <button data-shape="gaussian" class="shape-btn active">Gaussian</button>
+                        <button data-shape="square" class="shape-btn">Square</button>
+                        <button data-shape="sinc" class="shape-btn">Sinc</button>
+                    </div>
+                    <p class="hint">Different shapes mimic classical control pulses.</p>
+                </div>
+                <div class="action-card">
+                    <button id="deploy-btn">Deploy Pulse</button>
+                    <button id="next-target" class="ghost">New Target</button>
+                    <p id="feedback" class="feedback"></p>
+                </div>
+            </div>
+
+            <div class="stats-board">
+                <div class="stat-card">
+                    <span>Points</span>
+                    <strong id="points">0</strong>
+                </div>
+                <div class="stat-card">
+                    <span>Streak</span>
+                    <strong id="streak">0</strong>
+                </div>
+                <div class="stat-card">
+                    <span>Level</span>
+                    <strong id="level">1</strong>
+                </div>
+                <div class="stat-card">
+                    <span>Accuracy</span>
+                    <strong id="accuracy">0%</strong>
+                </div>
+            </div>
+
+            <div class="history-panel">
+                <h3>Measurement History</h3>
+                <ul id="pulse-history"></ul>
+            </div>
+        </section>
+
+        <section class="insights-panel">
+            <h2>Insights & Takeaways</h2>
+            <div class="insight-grid">
+                <article>
+                    <h3>LC Circuit Analogy</h3>
+                    <p>Frequency sliders mimic the resonance frequency of inductors and capacitors, teaching how classical energy storage matches qubit splitting energies.</p>
+                </article>
+                <article>
+                    <h3>Magnetic Control</h3>
+                    <p>Field amplitude adjustments show how Zeeman splitting depends on field strength, critical for ion traps and electron spin resonance.</p>
+                </article>
+                <article>
+                    <h3>Pulse Shape Matter</h3>
+                    <p>Different pulse shapes represent how classical waveform design reduces leakage and keeps coherence high.</p>
+                </article>
+            </div>
+        </section>
+    </div>
+    <script type="module" src="main.js"></script>
+</body>
+</html>

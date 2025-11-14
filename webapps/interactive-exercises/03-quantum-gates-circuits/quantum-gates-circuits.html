@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Interactive exploration of quantum gates - single-qubit and multi-qubit operations, circuit construction, and universality">
+    <title>Quantum Gates - Interactive Exercise</title>
+
+    <!-- External Libraries -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+
+    <!-- Shared Styles -->
+    <link rel="stylesheet" href="../../../shared/styles/common.css">
+
+    <!-- Exercise-Specific Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="page-header">
+            <h1><i class="fas fa-cogs"></i> Quantum Gates & Circuits</h1>
+            <p class="subtitle">Building quantum operations and understanding universality</p>
+            <div class="breadcrumb">
+                <a href="../../../index.html">Home</a> >
+                <a href="../../index.html">Interactive Exercises</a> >
+                Quantum Gates
+            </div>
+        </header>
+
+        <!-- Exercise 1: Single-Qubit Gates -->
+        <section class="card">
+            <div class="card-header">
+                <h2><i class="fas fa-atom"></i> Exercise 1: Single-Qubit Gates</h2>
+                <p>Explore fundamental quantum operations on individual qubits</p>
+            </div>
+            <div class="card-body">
+                <div class="interactive-section">
+                    <h3>Gate Explorer</h3>
+                    <p>Apply different single-qubit gates and observe their effects on the Bloch sphere:</p>
+
+                    <div class="gate-explorer">
+                        <div class="gate-controls">
+                            <label>Starting State:</label>
+                            <div class="state-buttons">
+                                <button class="btn btn-primary" id="start-0-btn" aria-label="Start with |0⟩ state">
+                                    <i class="fas fa-circle"></i> |0⟩
+                                </button>
+                                <button class="btn btn-primary" id="start-1-btn" aria-label="Start with |1⟩ state">
+                                    <i class="fas fa-circle"></i> |1⟩
+                                </button>
+                                <button class="btn btn-primary" id="start-plus-btn" aria-label="Start with |+⟩ state">
+                                    <i class="fas fa-plus"></i> |+⟩
+                                </button>
+                                <button class="btn btn-primary" id="start-minus-btn" aria-label="Start with |-⟩ state">
+                                    <i class="fas fa-minus"></i> |-⟩
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="gate-buttons-grid">
+                            <button class="btn btn-success gate-btn" id="gate-h" data-gate="h" aria-label="Apply Hadamard gate">
+                                <div class="gate-symbol">H</div>
+                                <div class="gate-name">Hadamard</div>
+                            </button>
+                            <button class="btn btn-warning gate-btn" id="gate-x" data-gate="x" aria-label="Apply Pauli-X gate">
+                                <div class="gate-symbol">X</div>
+                                <div class="gate-name">Pauli-X</div>
+                            </button>
+                            <button class="btn btn-warning gate-btn" id="gate-y" data-gate="y" aria-label="Apply Pauli-Y gate">
+                                <div class="gate-symbol">Y</div>
+                                <div class="gate-name">Pauli-Y</div>
+                            </button>
+                            <button class="btn btn-warning gate-btn" id="gate-z" data-gate="z" aria-label="Apply Pauli-Z gate">
+                                <div class="gate-symbol">Z</div>
+                                <div class="gate-name">Pauli-Z</div>
+                            </button>
+                            <button class="btn btn-info gate-btn" id="gate-s" data-gate="s" aria-label="Apply S gate">
+                                <div class="gate-symbol">S</div>
+                                <div class="gate-name">Phase</div>
+                            </button>
+                            <button class="btn btn-info gate-btn" id="gate-t" data-gate="t" aria-label="Apply T gate">
+                                <div class="gate-symbol">T</div>
+                                <div class="gate-name">T-gate</div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="gate-result" id="gate-result">
+                        <div class="result-state">
+                            <h4>Current State</h4>
+                            <div id="current-state-display">|0⟩</div>
+                        </div>
+                        <div class="result-matrix">
+                            <h4>Gate Matrix</h4>
+                            <div id="gate-matrix-display"></div>
+                        </div>
+                    </div>
+
+                    <div class="gate-sequence">
+                        <h4>Applied Gates</h4>
+                        <div id="sequence-display" class="sequence-display"></div>
+                        <div class="sequence-controls">
+                            <button class="btn btn-secondary" id="undo-gate-btn" aria-label="Undo last gate">
+                                <i class="fas fa-undo"></i> Undo
+                            </button>
+                            <button class="btn btn-danger" id="reset-sequence-btn" aria-label="Reset sequence">
+                                <i class="fas fa-trash"></i> Reset
+                            </button>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-secondary" id="explain-single-gates-btn" aria-label="Explain single-qubit gates">
+                        <i class="fas fa-book"></i> Explain Gates
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Exercise 2: Multi-Qubit Gates -->
+        <section class="card">
+            <div class="card-header">
+                <h2><i class="fas fa-link"></i> Exercise 2: Multi-Qubit Gates</h2>
+                <p>Explore gates that operate on multiple qubits simultaneously</p>
+            </div>
+            <div class="card-body">
+                <div class="interactive-section">
+                    <h3>Two-Qubit Operations</h3>
+                    <p>Apply multi-qubit gates to create entanglement:</p>
+
+                    <div class="multi-qubit-setup">
+                        <div class="qubit-pair">
+                            <div class="qubit-display" id="qubit-a">|0⟩</div>
+                            <div class="qubit-display" id="qubit-b">|0⟩</div>
+                        </div>
+                        <div class="entanglement-indicator" id="entanglement-status">
+                            <i class="fas fa-unlink"></i> Not Entangled
+                        </div>
+                    </div>
+
+                    <div class="multi-gate-buttons">
+                        <button class="btn btn-success multi-gate-btn" id="gate-cnot" data-gate="cnot" aria-label="Apply CNOT gate">
+                            <div class="gate-symbol">CNOT</div>
+                            <div class="gate-name">Controlled-NOT</div>
+                        </button>
+                        <button class="btn btn-success multi-gate-btn" id="gate-cz" data-gate="cz" aria-label="Apply CZ gate">
+                            <div class="gate-symbol">CZ</div>
+                            <div class="gate-name">Controlled-Z</div>
+                        </button>
+                        <button class="btn btn-primary multi-gate-btn" id="gate-swap" data-gate="swap" aria-label="Apply SWAP gate">
+                            <div class="gate-symbol">SWAP</div>
+                            <div class="gate-name">SWAP</div>
+                        </button>
+                    </div>
+
+                    <div class="bell-state-generator">
+                        <h4>Bell State Generator</h4>
+                        <p>Create maximally entangled Bell states:</p>
+                        <div class="bell-buttons">
+                            <button class="btn btn-info" id="bell-phi-plus" aria-label="Create |Φ⁺⟩ Bell state">
+                                |Φ⁺⟩ = (|00⟩ + |11⟩)/√2
+                            </button>
+                            <button class="btn btn-info" id="bell-phi-minus" aria-label="Create |Φ⁻⟩ Bell state">
+                                |Φ⁻⟩ = (|00⟩ - |11⟩)/√2
+                            </button>
+                            <button class="btn btn-info" id="bell-psi-plus" aria-label="Create |Ψ⁺⟩ Bell state">
+                                |Ψ⁺⟩ = (|01⟩ + |10⟩)/√2
+                            </button>
+                            <button class="btn btn-info" id="bell-psi-minus" aria-label="Create |Ψ⁻⟩ Bell state">
+                                |Ψ⁻⟩ = (|01⟩ - |10⟩)/√2
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="multi-result" id="multi-result">
+                        <div class="joint-state">
+                            <h4>Joint State</h4>
+                            <div id="joint-state-display">|00⟩</div>
+                        </div>
+                        <div class="correlation-info">
+                            <h4>Measurement Correlations</h4>
+                            <div id="correlation-display"></div>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-secondary" id="explain-multi-gates-btn" aria-label="Explain multi-qubit gates">
+                        <i class="fas fa-book"></i> Explain Multi-Qubit Gates
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Exercise 3: Circuit Construction -->
+        <section class="card">
+            <div class="card-header">
+                <h2><i class="fas fa-project-diagram"></i> Exercise 3: Circuit Construction</h2>
+                <p>Build quantum circuits by combining gates</p>
+            </div>
+            <div class="card-body">
+                <div class="interactive-section">
+                    <h3>Circuit Builder</h3>
+                    <p>Construct quantum circuits step by step:</p>
+
+                    <div class="circuit-builder">
+                        <div class="circuit-canvas" id="circuit-canvas">
+                            <div class="qubit-line" data-qubit="0">
+                                <div class="qubit-label">q₀</div>
+                                <div class="gate-slots"></div>
+                            </div>
+                            <div class="qubit-line" data-qubit="1">
+                                <div class="qubit-label">q₁</div>
+                                <div class="gate-slots"></div>
+                            </div>
+                        </div>
+
+                        <div class="circuit-controls">
+                            <div class="gate-palette">
+                                <h4>Add Gates</h4>
+                                <div class="palette-buttons">
+                                    <button class="btn btn-sm btn-success palette-gate" data-gate="h" data-qubits="1">
+                                        H
+                                    </button>
+                                    <button class="btn btn-sm btn-warning palette-gate" data-gate="x" data-qubits="1">
+                                        X
+                                    </button>
+                                    <button class="btn btn-sm btn-warning palette-gate" data-gate="y" data-qubits="1">
+                                        Y
+                                    </button>
+                                    <button class="btn btn-sm btn-warning palette-gate" data-gate="z" data-qubits="1">
+                                        Z
+                                    </button>
+                                    <button class="btn btn-sm btn-success palette-gate" data-gate="cnot" data-qubits="2">
+                                        CNOT
+                                    </button>
+                                    <button class="btn btn-sm btn-info palette-gate" data-gate="measure" data-qubits="1">
+                                        M
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="circuit-actions">
+                                <button class="btn btn-primary" id="run-circuit-btn" aria-label="Run circuit">
+                                    <i class="fas fa-play"></i> Run Circuit
+                                </button>
+                                <button class="btn btn-secondary" id="clear-circuit-btn" aria-label="Clear circuit">
+                                    <i class="fas fa-trash"></i> Clear
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="circuit-result" id="circuit-result">
+                        <div class="final-state">
+                            <h4>Final State</h4>
+                            <div id="circuit-final-state">|00⟩</div>
+                        </div>
+                        <div class="measurement-results">
+                            <h4>Measurement Results</h4>
+                            <div id="circuit-measurements"></div>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-secondary" id="explain-circuits-btn" aria-label="Explain circuit construction">
+                        <i class="fas fa-book"></i> Explain Circuits
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Summary -->
+        <section class="card summary-card">
+            <div class="card-header">
+                <h2><i class="fas fa-check"></i> Summary</h2>
+            </div>
+            <div class="card-body">
+                <h3>Key Takeaways</h3>
+                <ul>
+                    <li><strong>Single-Qubit Gates</strong> — Fundamental operations on individual qubits</li>
+                    <li><strong>Multi-Qubit Gates</strong> — Operations that create entanglement between qubits</li>
+                    <li><strong>Universality</strong> — Any quantum computation can be built from basic gates</li>
+                    <li><strong>Circuit Construction</strong> — Sequential application of gates to achieve desired transformations</li>
+                    <li><strong>Entanglement Generation</strong> — Multi-qubit gates create quantum correlations</li>
+                </ul>
+                <button class="btn btn-secondary" onclick="window.location.href='../../../index.html'">
+                    <i class="fas fa-arrow-left"></i> Back to Exercises
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <!-- External Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+
+    <!-- Shared Modules -->
+    <script src="../../../shared/js/quantum-state.js"></script>
+    <script src="../../../shared/js/visualization-utils.js"></script>
+    <script src="../../../shared/js/quiz-interaction.js"></script>
+    <script src="../../../shared/js/animation-controller.js"></script>
+    <script src="../../../shared/js/measurement-simulator.js"></script>
+
+    <!-- Exercise-Specific Modules -->
+    <script src="single-qubit-gates.js"></script>
+    <script src="multi-qubit-gates.js"></script>
+    <script src="circuit-builder.js"></script>
+
+    <!-- Main Controller -->
+    <script src="main.js"></script>
+
+    <!-- Render Math -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            renderMathInElement(document.body, {
+                delimiters: [
+                    {left: '$$', right: '$$', display: true},
+                    {left: '$', right: '$', display: false}
+                ]
+            });
+        });
+    </script>
+</body>
+</html>

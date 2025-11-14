@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Practice problems on complexity analysis, algorithm design, and quantum speedups.">
+    <title>Exercises: Algorithms & Complexity</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Exercises</h1>
+        <p>Practice problems on algorithms and complexity.</p>
+    </header>
+    <main>
+        <section id="quiz">
+            <h2>Quiz</h2>
+            <div class="question">
+                <p>1. Classify sorting as P, NP, or NP-complete.</p>
+                <label><input type="radio" name="q1" value="P"> P</label><br>
+                <label><input type="radio" name="q1" value="NP"> NP</label><br>
+                <label><input type="radio" name="q1" value="NP-complete"> NP-complete</label><br>
+            </div>
+            <div class="question">
+                <p>2. Why does Grover's algorithm give √N speedup?</p>
+                <label><input type="radio" name="q2" value="Uses superposition"> Uses superposition</label><br>
+                <label><input type="radio" name="q2" value="Uses amplitude amplification"> Uses amplitude amplification</label><br>
+                <label><input type="radio" name="q2" value="Uses entanglement"> Uses entanglement</label><br>
+            </div>
+            <div class="question">
+                <p>3. What is the time complexity of matrix multiplication classically?</p>
+                <label><input type="radio" name="q3" value="O(n^2)"> O(n^2)</label><br>
+                <label><input type="radio" name="q3" value="O(n^3)"> O(n^3)</label><br>
+                <label><input type="radio" name="q3" value="O(n log n)"> O(n log n)</label><br>
+            </div>
+            <button id="submit">Submit</button>
+            <div id="result"></div>
+        </section>
+    </main>
+    <script src="main.js"></script>
+</body>
+</html>

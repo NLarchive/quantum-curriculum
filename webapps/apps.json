@@ -1,0 +1,32 @@
+[
+  {
+    "path": "00-prerequisites/01-mathematics/01-linear-algebra/linear-algebra-refactored.html",
+    "file": "linear-algebra-refactored.html",
+    "title": "Linear Algebra Fundamentals",
+    "description": "Master vector spaces, matrices, eigenvalues, and linear transformations essential for quantum mechanics"
+  },
+  {
+    "path": "00-prerequisites/01-mathematics/02-complex-numbers/complex-numbers.html",
+    "file": "complex-numbers.html",
+    "title": "Complex Numbers",
+    "description": "Learn complex arithmetic, polar form, and Euler's formula critical for quantum amplitudes"
+  },
+  {
+    "path": "00-prerequisites/01-mathematics/03-probability-theory/probability-theory.html",
+    "file": "probability-theory.html",
+    "title": "Probability Theory",
+    "description": "Understand probability distributions, Bayes theorem, and statistical measures for quantum measurements"
+  },
+  {
+    "path": "01-introduction/01-what-is-quantum-computing/classical-vs-quantum.html",
+    "file": "classical-vs-quantum.html",
+    "title": "Classical vs Quantum Computing",
+    "description": "Compare classical and quantum computing paradigms and their key differences"
+  },
+  {
+    "path": "01-introduction/02-foundational-quantum-mechanics/superposition.html",
+    "file": "superposition.html",
+    "title": "Quantum Superposition",
+    "description": "Understand quantum superposition, the foundation of quantum computing power"
+  }
+]

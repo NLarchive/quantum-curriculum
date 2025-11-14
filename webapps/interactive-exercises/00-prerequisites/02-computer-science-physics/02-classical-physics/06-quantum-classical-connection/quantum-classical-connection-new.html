@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Bridge classical and quantum physics: blackbody radiation, photoelectric effect, and wave-particle duality.">
+    <title>Quantum-Classical Connection</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="page-header">
+            <div>
+                <p class="eyebrow">Classical to Quantum • Bridge</p>
+                <h1>Planck, Photons & Wave-Particle Duality</h1>
+                <p class="lead">Connect classical and quantum descriptions of light and matter. Master the bridge while earning points.</p>
+            </div>
+            <div class="header-badge">
+                <span>Current Module</span>
+                <strong>Quantum Connection</strong>
+            </div>
+        </header>
+
+        <section class="objectives-panel">
+            <div class="panel-heading">
+                <h2>Learning Objectives</h2>
+                <p>Understand the quantum origins of light and matter at the classical-quantum boundary.</p>
+            </div>
+            <ul class="objective-list">
+                <li><span>➤</span> Apply Planck's law (E = hf) to quantize electromagnetic radiation.</li>
+                <li><span>➤</span> Explain the photoelectric effect and photon momentum.</li>
+                <li><span>➤</span> Calculate de Broglie wavelengths for particles.</li>
+                <li><span>➤</span> Recognize wave-particle duality in light and matter.</li>
+                <li><span>➤</span> Connect these principles to quantum information encoding and manipulation.</li>
+            </ul>
+        </section>
+
+        <section class="instructions-panel">
+            <h2>How the Game Works</h2>
+            <ol>
+                <li>A random quantum-classical <strong>scenario</strong> appears (Planck Energy, Photoelectric, or De Broglie).</li>
+                <li>Adjust both sliders to match the target frequency/energy or wavelength/momentum values.</li>
+                <li>Click <strong>Correlate Quantum-Classical</strong> to check accuracy and earn points.</li>
+                <li>Build streaks and levels as you master the bridge between classical and quantum.</li>
+                <li>Load new scenarios to explore all three bridging phenomena.</li>
+            </ol>
+        </section>
+
+        <section class="game-wrapper">
+            <div class="game-metadata">
+                <div>
+                    <p class="label">Target Quantum-Classical State</p>
+                    <div class="target-line">Scenario: <strong id="scenario-label">—</strong></div>
+                    <div class="target-line"><span id="property1-label">Property 1</span>: <strong id="target-value1">—</strong></div>
+                    <div class="target-line"><span id="property2-label">Property 2</span>: <strong id="target-value2">—</strong></div>
+                    <p class="hint">Match both classical and quantum descriptions of the same phenomenon.</p>
+                </div>
+                <div class="insight-card">
+                    <h3>Insight</h3>
+                    <p id="insight-text">See how quantum and classical worlds meet.</p>
+                </div>
+            </div>
+
+            <div class="game-board">
+                <div class="control-card">
+                    <label for="value1-slider" id="property1-label">Property 1</label>
+                    <input type="range" id="value1-slider" min="0.5" max="5" step="0.05" value="2.5">
+                    <div class="slider-value"><span id="value1-display">2.50</span></div>
+                </div>
+                <div class="control-card">
+                    <label for="value2-slider" id="property2-label">Property 2</label>
+                    <input type="range" id="value2-slider" min="0.1" max="3" step="0.05" value="1.5">
+                    <div class="slider-value"><span id="value2-display">1.50</span></div>
+                </div>
+                <div class="action-card">
+                    <button id="deploy-btn">Correlate Quantum-Classical</button>
+                    <button id="next-target" class="ghost">New Scenario</button>
+                    <p id="feedback" class="feedback"></p>
+                </div>
+            </div>
+
+            <div class="stats-board">
+                <div class="stat-card">
+                    <span>Points</span>
+                    <strong id="points">0</strong>
+                </div>
+                <div class="stat-card">
+                    <span>Streak</span>
+                    <strong id="streak">0</strong>
+                </div>
+                <div class="stat-card">
+                    <span>Level</span>
+                    <strong id="level">1</strong>
+                </div>
+                <div class="stat-card">
+                    <span>Accuracy</span>
+                    <strong id="accuracy">0%</strong>
+                </div>
+            </div>
+
+            <div class="history-panel">
+                <h3>Correlation History</h3>
+                <ul id="pulse-history"></ul>
+            </div>
+        </section>
+
+        <section class="insights-panel">
+            <h2>Insights & Takeaways</h2>
+            <div class="insight-grid">
+                <article>
+                    <h3>Planck's Quantization</h3>
+                    <p>Energy comes in discrete packets (photons). E = hf bridges classical frequencies and quantum energy levels.</p>
+                </article>
+                <article>
+                    <h3>Wave-Particle Duality</h3>
+                    <p>Light and matter exhibit both wave and particle properties. De Broglie's λ = h/p unifies both descriptions.</p>
+                </article>
+                <article>
+                    <h3>Quantum Information</h3>
+                    <p>Photons and atoms are quantum information carriers. Understanding this duality is essential for quantum computing.</p>
+                </article>
+            </div>
+        </section>
+    </div>
+    <script type="module" src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+/* Probability Theory Interactive Exercise - Styles */
+
+/* Reuse styles from Linear Algebra */
+@import url('../01-linear-algebra/styles.css');
+
+/* Probability-specific styles */
+.param-group {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 8px;
+    margin: 15px 0;
+}
+
+.amplitude-inputs {
+    display: flex;
+    gap: 20px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+}
+
+.complex-input-group {
+    flex: 1;
+    min-width: 200px;
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    border: 2px solid #e0e0e0;
+}
+
+.complex-input-group h4 {
+    margin-bottom: 10px;
+    color: #667eea;
+    font-size: 0.95em;
+}
+
+.complex-input-group label {
+    display: block;
+    margin-top: 10px;
+    margin-bottom: 5px;
+    font-size: 0.9em;
+    color: #666;
+}
+
+.complex-input-group input[type="number"] {
+    width: 100%;
+    padding: 8px;
+    border: 2px solid #e0e0e0;
+    border-radius: 4px;
+}
+
+.simulation-controls {
+    background: #f0f9ff;
+    padding: 20px;
+    border-radius: 8px;
+    margin-top: 20px;
+    border-left: 4px solid #0ea5e9;
+}
+
+.simulation-controls h4 {
+    color: #0369a1;
+    margin-bottom: 15px;
+}
+
+.simulation-controls input {
+    margin-right: 10px;
+}
+
+#simulation-result {
+    margin-top: 15px;
+    padding: 15px;
+    background: white;
+    border-radius: 6px;
+}
+
+.hypothesis-test {
+    background: #fef3c7;
+    padding: 20px;
+    border-radius: 8px;
+    margin-top: 20px;
+    border-left: 4px solid #f59e0b;
+}
+
+.hypothesis-test h4 {
+    color: #92400e;
+    margin-bottom: 15px;
+}
+
+#hypothesis-result {
+    margin-top: 15px;
+    padding: 15px;
+    background: white;
+    border-radius: 6px;
+}
+
+#measurement-data-input textarea {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #e0e0e0;
+    border-radius: 4px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.9em;
+}
+
+input[type="range"] {
+    width: 70%;
+    margin-right: 10px;
+}
+
+#prob-p-display,
+#prior-display,
+#sensitivity-display,
+#specificity-display {
+    display: inline-block;
+    min-width: 60px;
+    font-weight: 600;
+    color: #667eea;
+    font-family: 'Courier New', monospace;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .amplitude-inputs {
+        flex-direction: column;
+    }
+    
+    .complex-input-group {
+        min-width: 100%;
+    }
+}

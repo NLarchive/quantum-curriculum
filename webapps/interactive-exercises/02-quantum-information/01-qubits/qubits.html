@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Interactive exploration of qubits - mathematical representations, Bloch sphere visualization, and quantum gates">
+    <title>Qubits - Interactive Exercise</title>
+    
+    <!-- External Libraries -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <!-- Shared Styles -->
+    <link rel="stylesheet" href="../../../shared/styles/common.css">
+    
+    <!-- Exercise-Specific Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="page-header">
+            <h1><i class="fas fa-circle"></i> Qubits: The Quantum Unit of Information</h1>
+            <p class="subtitle">Exploring mathematical representations, visualization, and quantum operations</p>
+            <div class="breadcrumb">
+                <a href="../../../../index.html">Home</a> &raquo; 
+                <a href="../../../index.html">Exercises</a> &raquo; 
+                <a href="../../index.html">Quantum Information</a> &raquo; 
+                <span>Qubits</span>
+            </div>
+        </header>
+
+        <!-- Exercise 1: Qubit Representations -->
+        <section class="card">
+            <div class="card-header">
+                <h2><i class="fas fa-function"></i> Exercise 1: Different Representations of Qubits</h2>
+                <p>Understand how the same quantum state can be written in multiple mathematical forms</p>
+            </div>
+            <div class="card-body">
+                <p class="description">
+                    A single qubit state can be written as: $|\psi\rangle = \alpha|0\rangle + \beta|1\rangle$
+                    where $|\alpha|^2 + |\beta|^2 = 1$. Let's explore different ways to represent this mathematically.
+                </p>
+
+                <div class="interactive-section">
+                    <h3>State Selection</h3>
+                    <div class="representation-selector">
+                        <label>Choose a Quantum State:</label>
+                        <div class="basis-buttons">
+                            <button class="btn btn-primary state-btn" id="state-0-btn" data-state="0">
+                                <i class="fas fa-square"></i> |0⟩
+                            </button>
+                            <button class="btn btn-primary state-btn" id="state-1-btn" data-state="1">
+                                <i class="fas fa-square"></i> |1⟩
+                            </button>
+                            <button class="btn btn-primary state-btn" id="state-plus-btn" data-state="plus">
+                                <i class="fas fa-plus"></i> |+⟩
+                            </button>
+                            <button class="btn btn-primary state-btn" id="state-minus-btn" data-state="minus">
+                                <i class="fas fa-minus"></i> |-⟩
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="interactive-section">
+                    <h3>Representations</h3>
+                    <div class="representation-display">
+                        <div class="rep-card">
+                            <h4><i class="fas fa-angle-right"></i> Ket Notation</h4>
+                            <div class="display-box">
+                                <code id="ket-display">|ψ⟩ = |0⟩</code>
+                            </div>
+                        </div>
+
+                        <div class="rep-card">
+                            <h4><i class="fas fa-vector-square"></i> Vector Form</h4>
+                            <div class="display-box">
+                                <code id="vector-display">|ψ⟩ = [1, 0]ᵀ</code>
+                            </div>
+                        </div>
+
+                        <div class="rep-card">
+                            <h4><i class="fas fa-percent"></i> Probability Distribution</h4>
+                            <div class="display-box" id="prob-display">
+                                <p>P(|0⟩) = 100%</p>
+                                <p>P(|1⟩) = 0%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn btn-info" id="explain-repr-btn">
+                        <i class="fas fa-lightbulb"></i> Explain Representations
+                    </button>
+                </div>
+                <div id="repr-explanation" class="feedback-box" role="alert" aria-live="polite"></div>
+            </div>
+        </section>
+
+        <!-- Exercise 2: Bloch Sphere Visualization -->
+        <section class="card">
+            <div class="card-header">
+                <h2><i class="fas fa-globe"></i> Exercise 2: Visualizing Qubits on the Bloch Sphere</h2>
+                <p>Explore how every qubit state maps to a point on the Bloch sphere</p>
+            </div>
+            <div class="card-body">
+                <p class="description">
+                    The Bloch sphere is a beautiful 3D visualization where every single-qubit state corresponds to a point on 
+                    the surface. The north pole represents |0⟩, the south pole represents |1⟩, and the equator contains all equal superpositions.
+                </p>
+
+                <div class="interactive-section">
+                    <h3>Bloch Sphere Controls</h3>
+                    <div class="bloch-controls">
+                        <div class="control-group">
+                            <label for="theta-slider">Polar Angle (θ): <span id="theta-value">90</span>°</label>
+                            <input type="range" id="theta-slider" min="0" max="180" value="90" aria-label="Polar angle">
+                        </div>
+                        <div class="control-group">
+                            <label for="phi-slider">Azimuthal Angle (φ): <span id="phi-value">0</span>°</label>
+                            <input type="range" id="phi-slider" min="0" max="360" value="0" aria-label="Azimuthal angle">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="interactive-section">
+                    <h3>3D Visualization</h3>
+                    <div class="bloch-canvas-container">
+                        <canvas id="bloch-canvas"></canvas>
+                    </div>
+
+                    <div class="bloch-info">
+                        <h4>State Information</h4>
+                        <div id="bloch-info" class="display-box">
+                            <p>θ: 90° | φ: 0°</p>
+                            <p>P(|0⟩): 50% | P(|1⟩): 50%</p>
+                            <p>Vector: (1.00, 0.00, 0.00)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn btn-primary" id="reset-bloch-btn">
+                        <i class="fas fa-redo"></i> Reset View
+                    </button>
+                    <button class="btn btn-primary" id="auto-rotate-btn">
+                        <i class="fas fa-sync"></i> Auto Rotate
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Exercise 3: Quantum Gates -->
+        <section class="card">
+            <div class="card-header">
+                <h2><i class="fas fa-cogs"></i> Exercise 3: Applying Quantum Gates</h2>
+                <p>Transform qubit states using single-qubit quantum gates</p>
+            </div>
+            <div class="card-body">
+                <p class="description">
+                    Quantum gates are unitary operators that transform quantum states. Single-qubit gates are 2×2 unitary matrices.
+                    Applying a gate rotates the state vector on the Bloch sphere.
+                </p>
+
+                <div class="interactive-section">
+                    <h3>Starting State</h3>
+                    <div class="gate-controls">
+                        <label>Initial State:</label>
+                        <div class="state-buttons">
+                            <button class="btn btn-primary state-btn" id="start-0-btn" data-state="0">|0⟩</button>
+                            <button class="btn btn-primary state-btn" id="start-1-btn" data-state="1">|1⟩</button>
+                            <button class="btn btn-primary state-btn" id="start-plus-btn" data-state="plus">|+⟩</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="interactive-section">
+                    <h3>Available Gates</h3>
+                    <div class="gate-buttons">
+                        <button class="btn btn-success gate-btn" id="gate-h-btn" data-gate="h">
+                            <div class="gate-symbol">H</div>
+                            <div class="gate-name">Hadamard</div>
+                        </button>
+                        <button class="btn btn-warning gate-btn" id="gate-x-btn" data-gate="x">
+                            <div class="gate-symbol">X</div>
+                            <div class="gate-name">Pauli-X</div>
+                        </button>
+                        <button class="btn btn-warning gate-btn" id="gate-y-btn" data-gate="y">
+                            <div class="gate-symbol">Y</div>
+                            <div class="gate-name">Pauli-Y</div>
+                        </button>
+                        <button class="btn btn-warning gate-btn" id="gate-z-btn" data-gate="z">
+                            <div class="gate-symbol">Z</div>
+                            <div class="gate-name">Pauli-Z</div>
+                        </button>
+                        <button class="btn btn-info gate-btn" id="gate-s-btn" data-gate="s">
+                            <div class="gate-symbol">S</div>
+                            <div class="gate-name">S Gate</div>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="interactive-section">
+                    <h3>Gate Results</h3>
+                    <div class="gate-result" id="gate-result">
+                        <div class="result-state">
+                            <h4>Resulting State</h4>
+                            <div id="result-state-display" class="display-box">|0⟩</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="interactive-section">
+                    <h3>Gate Sequence</h3>
+                    <div class="gate-sequence">
+                        <h4>Applied Gates:</h4>
+                        <div id="sequence-display" class="sequence-display">
+                            <span class="placeholder">No gates applied yet</span>
+                        </div>
+                        <button class="btn btn-secondary" id="undo-gate-btn">
+                            <i class="fas fa-undo"></i> Undo
+                        </button>
+                        <button class="btn btn-secondary" id="clear-sequence-btn">
+                            <i class="fas fa-trash"></i> Clear
+                        </button>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn btn-info" id="explain-gates-btn">
+                        <i class="fas fa-lightbulb"></i> Explain Gates
+                    </button>
+                </div>
+                <div id="gates-explanation" class="feedback-box" role="alert" aria-live="polite"></div>
+            </div>
+        </section>
+
+        <!-- Summary and Key Concepts -->
+        <section class="card summary-card">
+            <div class="card-header">
+                <h2><i class="fas fa-graduation-cap"></i> Key Takeaways</h2>
+            </div>
+            <div class="card-body">
+                <ul>
+                    <li><strong>Qubit:</strong> Basic unit of quantum information, like a classical bit but with superposition</li>
+                    <li><strong>Mathematical Representations:</strong> Ket notation, vectors, and probabilities are equivalent</li>
+                    <li><strong>Bloch Sphere:</strong> A 3D geometric visualization where every qubit state is a point on the sphere's surface</li>
+                    <li><strong>Basis States:</strong> |0⟩ is north pole, |1⟩ is south pole, |+⟩ and |-⟩ are on the equator</li>
+                    <li><strong>Quantum Gates:</strong> Unitary operations that rotate states on the Bloch sphere</li>
+                    <li><strong>Universality:</strong> Using just a few gates, we can reach any point on the Bloch sphere</li>
+                </ul>
+
+                <div class="button-group">
+                    <button class="btn btn-primary" id="qubits-quiz-btn">
+                        <i class="fas fa-question-circle"></i> Take Quiz
+                    </button>
+                    <button class="btn btn-secondary" onclick="window.history.back()">
+                        <i class="fas fa-arrow-left"></i> Back
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Shared Scripts -->
+    <script src="../../../shared/js/quantum-state.js"></script>
+    <script src="../../../shared/js/visualization-utils.js"></script>
+    <script src="../../../shared/js/animation-controller.js"></script>
+    <script src="../../../shared/js/quiz-interaction.js"></script>
+
+    <!-- Exercise Scripts -->
+    <script src="qubit-representations.js"></script>
+    <script src="bloch-sphere-controller.js"></script>
+    <script src="quantum-gates.js"></script>
+    <script src="main.js"></script>
+
+    <!-- Math Rendering -->
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            renderMathInElement(document.body, {
+                delimiters: [
+                    {left: "$$", right: "$$", display: true},
+                    {left: "$", right: "$", display: false}
+                ]
+            });
+        });
+    </script>
+</body>
+</html>

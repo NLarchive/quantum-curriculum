@@ -1,0 +1,479 @@
+/* Linear Algebra Interactive Exercise - Styles */
+
+/* Educational Content Sections */
+.introduction-section {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    margin-bottom: 30px;
+}
+
+.introduction-section .card-header {
+    background: rgba(255, 255, 255, 0.1);
+    border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.introduction-section .card-body {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.intro-text {
+    font-size: 1.1em;
+    line-height: 1.8;
+    margin-bottom: 25px;
+    font-weight: 300;
+}
+
+.objectives-box,
+.quantum-connection {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    border-radius: 8px;
+    margin: 20px 0;
+    backdrop-filter: blur(10px);
+}
+
+.objectives-box h3,
+.quantum-connection h3 {
+    color: #fff;
+    margin-bottom: 15px;
+    font-size: 1.2em;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+    padding-bottom: 10px;
+}
+
+.objectives-box ul,
+.quantum-connection ul {
+    list-style: none;
+    padding: 0;
+}
+
+.objectives-box li,
+.quantum-connection li {
+    padding: 10px 0;
+    padding-left: 30px;
+    position: relative;
+    line-height: 1.6;
+}
+
+.objectives-box li:before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: #4ade80;
+    font-weight: bold;
+    font-size: 1.2em;
+}
+
+.quantum-connection li:before {
+    content: "⟩";
+    position: absolute;
+    left: 5px;
+    color: #60a5fa;
+    font-weight: bold;
+    font-size: 1.3em;
+}
+
+.theory-box {
+    background: #f8fafc;
+    border-left: 4px solid #667eea;
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 8px;
+}
+
+.theory-box h3 {
+    color: #667eea;
+    margin-bottom: 15px;
+    font-size: 1.15em;
+}
+
+.theory-box p {
+    color: #334155;
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+.key-formulas {
+    background: white;
+    padding: 15px;
+    border-radius: 6px;
+    margin: 15px 0;
+    border: 1px solid #e2e8f0;
+}
+
+.key-formulas h4 {
+    color: #475569;
+    font-size: 1em;
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.key-formulas ul {
+    list-style: none;
+    padding: 0;
+}
+
+.key-formulas li {
+    padding: 8px 0;
+    border-bottom: 1px solid #f1f5f9;
+    color: #334155;
+    line-height: 1.6;
+}
+
+.key-formulas li:last-child {
+    border-bottom: none;
+}
+
+.insight-box {
+    background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+    border-left: 4px solid #0ea5e9;
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 8px;
+}
+
+.insight-box h4 {
+    color: #0369a1;
+    margin-bottom: 15px;
+    font-size: 1.05em;
+    display: flex;
+    align-items: center;
+}
+
+.insight-box h4:before {
+    content: "💡";
+    margin-right: 10px;
+    font-size: 1.2em;
+}
+
+.insight-box p {
+    color: #0c4a6e;
+    line-height: 1.7;
+    margin-bottom: 12px;
+}
+
+.insight-box strong {
+    color: #0369a1;
+}
+
+.summary-card {
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+}
+
+.summary-card .card-header {
+    background: rgba(251, 191, 36, 0.3);
+}
+
+.takeaways-intro {
+    background: white;
+    padding: 15px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    border-left: 4px solid #f59e0b;
+}
+
+.takeaways-intro p {
+    margin: 0;
+    color: #78350f;
+    font-weight: 500;
+}
+
+.takeaways-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.takeaways-list li {
+    padding: 15px;
+    margin: 10px 0;
+    background: white;
+    border-radius: 8px;
+    border-left: 4px solid #f59e0b;
+    line-height: 1.7;
+    color: #78350f;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.takeaways-list strong {
+    color: #b45309;
+    display: block;
+    margin-bottom: 5px;
+}
+
+/* Math inline styling */
+.math-inline {
+    font-family: 'KaTeX_Main', 'Cambria Math', serif;
+    font-style: italic;
+    padding: 2px 4px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 3px;
+}
+
+/* Interactive sections */
+.vector-inputs,
+.operation-container,
+.vector-input-box,
+.preset-matrices,
+.preset-transforms {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 20px 0;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    align-items: flex-start;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.input-group label {
+    font-weight: 600;
+    font-size: 0.9em;
+    color: #333;
+}
+
+.input-group input {
+    padding: 8px 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 4px;
+    font-size: 0.95em;
+    transition: all 0.3s ease;
+    min-width: 100px;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.vector-group {
+    flex: 1;
+    min-width: 150px;
+    padding: 15px;
+    background: white;
+    border-radius: 6px;
+    border-left: 3px solid #667eea;
+}
+
+.vector-group h4 {
+    margin-bottom: 12px;
+    color: #333;
+    font-size: 0.95em;
+}
+
+.operation-selector {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    justify-content: center;
+}
+
+.operation-selector label {
+    font-weight: 600;
+    color: #333;
+}
+
+.operation-selector select {
+    padding: 8px 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 4px;
+    background: white;
+    cursor: pointer;
+    font-size: 0.95em;
+    min-width: 200px;
+}
+
+.operation-selector select:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+.matrix-input {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    border: 2px solid #e0e0e0;
+    margin: 15px 0;
+}
+
+.matrix-input h4 {
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.matrix-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    max-width: 200px;
+    margin-bottom: 15px;
+}
+
+.matrix-cell {
+    padding: 10px;
+    border: 2px solid #e0e0e0;
+    border-radius: 4px;
+    font-size: 1em;
+    text-align: center;
+    font-family: 'Courier New', monospace;
+    font-weight: 600;
+}
+
+.matrix-cell:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.math-canvas {
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    background: white;
+    margin: 20px 0;
+    max-width: 100%;
+    height: auto;
+}
+
+.properties-box,
+.result-box {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 8px;
+    border-left: 4px solid #667eea;
+    margin: 20px 0;
+}
+
+.properties-box h4,
+.result-box h4 {
+    margin-bottom: 15px;
+    color: #333;
+    font-size: 1.05em;
+}
+
+.property-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.property-row:last-child {
+    border-bottom: none;
+}
+
+.property-row span:first-child {
+    font-weight: 600;
+    color: #333;
+}
+
+.property-value {
+    color: #667eea;
+    font-family: 'Courier New', monospace;
+    font-weight: 600;
+}
+
+.result-content {
+    color: #555;
+    line-height: 1.8;
+    font-family: 'Courier New', monospace;
+    white-space: pre-wrap;
+}
+
+.button-group {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 15px 0;
+}
+
+.button-group .btn {
+    padding: 10px 20px;
+    font-size: 0.9em;
+}
+
+.preset-transforms {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.preset-transforms h4 {
+    margin: 0;
+    color: #333;
+}
+
+.preset-transforms .button-group {
+    margin: 0;
+}
+
+.takeaways-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.takeaways-list li {
+    padding: 12px 0;
+    border-bottom: 1px solid #e0e0e0;
+    line-height: 1.6;
+    color: #555;
+}
+
+.takeaways-list li:last-child {
+    border-bottom: none;
+}
+
+.takeaways-list strong {
+    color: #667eea;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .vector-inputs,
+    .operation-container,
+    .vector-input-box {
+        flex-direction: column;
+    }
+
+    .operation-selector select {
+        min-width: 100%;
+    }
+
+    .vector-group {
+        min-width: 100%;
+    }
+
+    .matrix-grid {
+        max-width: 100%;
+    }
+
+    .math-canvas {
+        width: 100%;
+        height: auto;
+    }
+
+    .property-row {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .preset-transforms {
+        width: 100%;
+    }
+
+    .button-group {
+        width: 100%;
+    }
+
+    .button-group .btn {
+        flex: 1;
+        min-width: 100px;
+    }
+}
